@@ -13,7 +13,7 @@ jobs:
     # parte solo se il commento è su una PR e inizia con /approva
     if: >
       github.event.issue.pull_request &&
-      startsWith(github.event.comment.body, '/approva') &&
+      startsWith(github.event.comment.body, '/approva-verbale') &&
       contains('OWNER,MEMBER,COLLABORATOR', github.event.comment.author_association)
     runs-on: ubuntu-latest
     env:
