@@ -10,12 +10,11 @@
 
 = Attività da svolgere o completare
 + Proseguire l'espansione del Glossario
-+ Proseguire l'avanzamento dell'AdR
++ Proseguire l'avanzamento dell'Analisi dei Requisiti
 + Realizzare un'overview di OpenCode e OpenSpec per il gruppo
 + Estendere i tool di pubblicazione automatica ai verbali
 + Effettuare un nuovo incontro con l'azienda
-+ Redigere il Piano di Qualifica
++ Cominciare a redigere il Piano di Qualifica
 
 = Dubbi e difficoltà
 + Come meglio indicare in un documento che un determinato termine è presente nel Glossario?
-+ 
