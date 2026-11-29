@@ -26,12 +26,13 @@
   sottotitolo: "Capitolato C9 – SpecCheck · Zucchetti S.p.A.",
   gruppo: "Hex4dev",
   numero-gruppo: "14",
-  versione: "0.1",
-  data: "2026-11-26",
-  uso: "Esterno",
+  versione: "0.2",
+  data: "2026-11-29",
+  uso: "Interno",
   redattori: ("Francesco Bassani",),
   verificatori: (),
   registro: (
+    ("0.2", "2026-11-29", "Francesco Bassani", "—", "Correzioni dalla verifica della PR #80: uso interno, maiuscole, rimandi colorati"),
     ("0.1", "2026-11-26", "Francesco Bassani", "—", "Prima stesura: struttura del documento e termini già in uso nei documenti del gruppo"),
   ),
 )
@@ -114,16 +115,16 @@
   ],
 
   voce("Tracciabilità", sigla: "end-to-end", cat: "Prodotto", fonte: ("CAP", "AdR"), vedi: ("Catena di tracciabilità", "Tracciamento"),
-    nota: [la _tracciabilità_ è una proprietà degli artefatti, mentre il #vd("Tracciamento", [tracciamento]) è l'attività, o la tabella, che la documenta.])[
+    nota: [La _tracciabilità_ è una proprietà degli artefatti, mentre il #vd("Tracciamento", [tracciamento]) è l'attività, o la tabella, che la documenta.])[
     Proprietà per cui ogni elemento di un livello della catena (un caso d'uso, una specifica, una parte di codice) può essere ricondotto agli elementi corrispondenti degli altri livelli. È _end-to-end_ quando il collegamento copre l'intera #vd("Catena di tracciabilità", [catena]), dal caso d'uso fino al codice.
   ],
 
   voce("Tracciamento", cat: "Processo", fonte: ("AdR", "VI-2026-11-11"), vedi: ("Tracciabilità", "Requisito", "Decisione"))[
-    Attività che registra in modo esplicito i collegamenti tra elementi, e tabella che ne è il risultato. Nell'_Analisi dei requisiti_ collega ogni #vd("Requisito", [requisito]) alla #vd("Fonte", [fonte]) da cui discende e al #vd("Caso d'uso", [caso d'uso]) che lo motiva; nei verbali collega ogni #vd("Decisione", [decisione]) alle #vd("Attività", [attività]) che la attuano.
+    Attività che registra in modo esplicito i collegamenti tra elementi, e tabella che ne è il risultato. Nell'_Analisi dei Requisiti_ collega ogni #vd("Requisito", [requisito]) alla #vd("Fonte", [fonte]) da cui discende e al #vd("Caso d'uso", [caso d'uso]) che lo motiva; nei verbali collega ogni #vd("Decisione", [decisione]) alle #vd("Attività", [attività]) che la attuano.
   ],
 
   voce("Progetto verificato", cat: "Prodotto", fonte: ("CAP", "AdR"), vedi: ("Progetto di riferimento", "Fonte"),
-    nota: [il _progetto verificato_ è un ruolo (qualunque progetto su cui SpecCheck viene usato); il #vd("Progetto di riferimento", [progetto di riferimento]) è il progetto concreto scelto dal gruppo per provare il prodotto.])[
+    nota: [Il _progetto verificato_ è un ruolo (qualunque progetto su cui SpecCheck viene usato); il #vd("Progetto di riferimento", [progetto di riferimento]) è il progetto concreto scelto dal gruppo per provare il prodotto.])[
     Progetto software esterno a SpecCheck, gestito dallo sviluppatore con OpenCode, di cui SpecCheck controlla la tracciabilità. Contiene i tre gruppi di artefatti della catena e prosegue il proprio sviluppo indipendentemente dalle verifiche.
   ],
 
@@ -132,12 +133,12 @@
   ],
 
   voce("Fonte", cat: "Prodotto", fonte: ("AdR",), vedi: ("Progetto verificato", "Requisito"),
-    nota: [nell'_Analisi dei requisiti_ «fonte» indica anche l'origine di un requisito (il capitolato, la presentazione, una decisione interna), identificata da una sigla come C-O1 o INT. Il contesto distingue i due significati.])[
+    nota: [Nell'_Analisi dei Requisiti_ «fonte» indica anche l'origine di un requisito (il capitolato, la presentazione, una decisione interna), identificata da una sigla come C-O1 o INT. Il contesto distingue i due significati.])[
     Artefatto del #vd("Progetto verificato", [progetto verificato]) che SpecCheck legge per eseguire le verifiche: #vd("Diagramma dei casi d'uso", [diagrammi]) e #vd("Documentazione aggiuntiva", [documentazione aggiuntiva]) dei casi d'uso, #vd("Specifica dei requisiti", [specifiche dei requisiti]) e #vd("Codice sorgente", [codice sorgente]). Lo sviluppatore ne indica la posizione nella configurazione (UC2).
   ],
 
   voce("Caso d'uso", sigla: "UC", cat: "Prodotto", fonte: ("AdR",), vedi: ("Attore", "Scenario principale", "Diagramma dei casi d'uso"))[
-    Descrizione di un'interazione tra uno o più #vd("Attore", [attori]) e il sistema, vista dall'esterno, che porta a un risultato utile per l'attore principale. Nell'_Analisi dei requisiti_ ogni caso d'uso ha un codice `UC[n]` (i sottocasi `UC[n].[m]`) ed è descritto da una scheda con attori, #vd("Precondizione", [precondizioni]), #vd("Postcondizione", [postcondizioni]), scenario principale ed #vd("Estensione", [estensioni]). I casi d'uso sono anche il primo anello della #vd("Catena di tracciabilità", [catena]) che SpecCheck verifica nei progetti altrui.
+    Descrizione di un'interazione tra uno o più #vd("Attore", [attori]) e il sistema, vista dall'esterno, che porta a un risultato utile per l'attore principale. Nell'_Analisi dei Requisiti_ ogni caso d'uso ha un codice `UC[n]` (i sottocasi `UC[n].[m]`) ed è descritto da una scheda con attori, #vd("Precondizione", [precondizioni]), #vd("Postcondizione", [postcondizioni]), scenario principale ed #vd("Estensione", [estensioni]). I casi d'uso sono anche il primo anello della #vd("Catena di tracciabilità", [catena]) che SpecCheck verifica nei progetti altrui.
   ],
 
   voce("Attore", cat: "Prodotto", fonte: ("AdR",), vedi: ("Caso d'uso", "Sviluppatore", "Modello LLM"))[
@@ -157,7 +158,7 @@
   ],
 
   voce("Associazione", cat: "Prodotto", fonte: ("AdR",), vedi: ("Diagramma dei casi d'uso", "Attore"),
-    nota: [nella verifica casi d'uso – requisiti si parla di «associazione» anche per il collegamento che SpecCheck stabilisce tra un caso d'uso e le specifiche che lo realizzano (UC5.1).])[
+    nota: [Nella verifica casi d'uso – requisiti si parla di «associazione» anche per il collegamento che SpecCheck stabilisce tra un caso d'uso e le specifiche che lo realizzano (UC5.1).])[
     Relazione di un diagramma dei casi d'uso che collega un attore a un caso d'uso a cui partecipa. Si disegna come una linea continua.
   ],
 
@@ -166,7 +167,7 @@
   ],
 
   voce("Estensione", sigla: "«extend»", cat: "Prodotto", fonte: ("AdR",), vedi: ("Inclusione", "Scenario principale"),
-    nota: [nella scheda di un caso d'uso la voce «Estensioni» elenca invece gli _scenari alternativi_ allo scenario principale (errori, condizioni particolari), che non sempre corrispondono a una relazione «extend» nel diagramma.])[
+    nota: [Nella scheda di un caso d'uso la voce «Estensioni» elenca invece gli _scenari alternativi_ allo scenario principale (errori, condizioni particolari), che non sempre corrispondono a una relazione «extend» nel diagramma.])[
     Relazione tra casi d'uso per cui un caso d'uso aggiunge comportamento a un altro solo al verificarsi di una condizione. Si disegna come una freccia tratteggiata con etichetta «extend», diretta dal caso d'uso che estende verso quello esteso; ad esempio UC9 estende le operazioni che leggono le fonti.
   ],
 
@@ -191,7 +192,7 @@
   ],
 
   voce("Specifica dei requisiti", cat: "Prodotto", fonte: ("CAP", "AdR"), vedi: ("Requisito", "Catena di tracciabilità", "OpenSpec"),
-    nota: [le _specifiche dei requisiti_ sono artefatti del progetto verificato, che SpecCheck legge; i #vd("Requisito", [requisiti]) con codici RF, RQ e RV sono invece quelli di SpecCheck stesso, definiti nell'_Analisi dei requisiti_.])[
+    nota: [Le _specifiche dei requisiti_ sono artefatti del progetto verificato, che SpecCheck legge; i #vd("Requisito", [requisiti]) con codici RF, RQ e RV sono invece quelli di SpecCheck stesso, definiti nell'_Analisi dei Requisiti_.])[
     Documento testuale del progetto verificato che descrive i requisiti da realizzare, più orientato all'implementazione rispetto ai casi d'uso. È il secondo anello della #vd("Catena di tracciabilità", [catena]); per l'MVP si assume che sia in formato Markdown.
   ],
 
@@ -216,12 +217,12 @@
   ],
 
   voce("Esito", cat: "Prodotto", fonte: ("AdR",), vedi: ("Discrepanza", "Dashboard", "Falso positivo e falso negativo"),
-    aperto: [il capitolato non definisce i valori possibili. Resta da chiarire con Zucchetti se servano esiti intermedi, come «parzialmente implementata» (questione Q4 dell'_Analisi dei requisiti_).])[
+    aperto: [Il capitolato non definisce i valori possibili. Resta da chiarire con Zucchetti se servano esiti intermedi, come «parzialmente implementata» (questione Q4 dell'_Analisi dei Requisiti_).])[
     Risultato di una verifica su un singolo elemento, salvato in forma strutturata e persistente perché la dashboard possa leggerlo. Per una specifica dei requisiti l'esito è _implementata_, _non implementata_ oppure _non determinabile_.
   ],
 
   voce("Falso positivo e falso negativo", cat: "Prodotto", fonte: ("AdR",), vedi: ("Esito", "LLM"),
-    aperto: [i criteri con cui Zucchetti valuterà la qualità delle verifiche, e quindi il peso dei due tipi di errore, sono da concordare (questione Q4).])[
+    aperto: [I criteri con cui Zucchetti valuterà la qualità delle verifiche, e quindi il peso dei due tipi di errore, sono da concordare (questione Q4).])[
     Errori di una verifica. Un _falso positivo_ segnala una discrepanza che non esiste; un _falso negativo_ non segnala una discrepanza che esiste, ad esempio dichiarando implementata una specifica che non lo è. Con un LLM non deterministico entrambi sono possibili e vanno misurati.
   ],
 
@@ -229,9 +230,9 @@
     Vista riassuntiva degli esiti delle verifiche: mostra quali casi d'uso sono stati rilevati nelle specifiche e quali specifiche nel codice, e mette in evidenza le discrepanze. Nella versione obbligatoria è consultabile a caratteri, nel terminale in cui opera OpenCode (UC8); una dashboard grafica, ad esempio una pagina HTML, è opzionale (UC11). Deve essere prodotta da un plugin o da un applicativo esterno, non dal modello di linguaggio.
   ],
 
-  voce("Copertura", cat: "Prodotto", fonte: ("CAP", "AdR"), vedi: ("Test automatico", "Piano di qualifica"),
-    nota: [la _copertura del codice da parte delle specifiche_ (requisito opzionale RF-38, UC12) misura quanta parte del codice deriva da una specifica; la _copertura dei test_ (RQ-01) misura quanta parte del codice di SpecCheck è esercitata dai test automatici.],
-    aperto: [il capitolato chiede un'«adeguata copertura» dei test senza quantificarla: la soglia sarà fissata nel _Piano di qualifica_ e concordata con Zucchetti (questione Q9).])[
+  voce("Copertura", cat: "Prodotto", fonte: ("CAP", "AdR"), vedi: ("Test automatico", "Piano di Qualifica"),
+    nota: [La _copertura del codice da parte delle specifiche_ (requisito opzionale RF-38, UC12) misura quanta parte del codice deriva da una specifica; la _copertura dei test_ (RQ-01) misura quanta parte del codice di SpecCheck è esercitata dai test automatici.],
+    aperto: [Il capitolato chiede un'«adeguata copertura» dei test senza quantificarla: la soglia sarà fissata nel _Piano di Qualifica_ e concordata con Zucchetti (questione Q9).])[
     Misura di quanta parte di un insieme di elementi è raggiunta da un altro insieme. Nel progetto il termine ha due usi distinti, indicati sotto.
   ],
 
@@ -240,7 +241,7 @@
   ],
 
   voce("Requisito", cat: "Prodotto", fonte: ("AdR",), vedi: ("Classe di un requisito", "Specifica dei requisiti", "Tracciamento"))[
-    Capacità o condizione che SpecCheck deve soddisfare, definita nell'_Analisi dei requisiti_ con un codice, una #vd("Classe di un requisito", [classe]), una descrizione e le fonti da cui discende. Per tipo si distinguono requisiti _funzionali_ (RF, che cosa il sistema fa), _di qualità_ (RQ, come lo fa e con quale documentazione e test), _di vincolo_ (RV, limiti imposti alla realizzazione) e _prestazionali_ (tempi e risorse; il capitolato non ne indica).
+    Capacità o condizione che SpecCheck deve soddisfare, definita nell'_Analisi dei Requisiti_ con un codice, una #vd("Classe di un requisito", [classe]), una descrizione e le fonti da cui discende. Per tipo si distinguono requisiti _funzionali_ (RF, che cosa il sistema fa), _di qualità_ (RQ, come lo fa e con quale documentazione e test), _di vincolo_ (RV, limiti imposti alla realizzazione) e _prestazionali_ (tempi e risorse; il capitolato non ne indica).
   ],
 
   voce("Classe di un requisito", cat: "Prodotto", fonte: ("CAP", "AdR"), vedi: ("Requisito", "Capitolato"))[
@@ -254,7 +255,7 @@
   // ---------------- Strumenti e tecnologie ----------------
 
   voce("OpenCode", cat: "Strumenti", fonte: ("CAP", "VE-2026-11-13"), vedi: ("Harness", "Skill", "Comando", "Tool", "Plugin"),
-    aperto: [la versione di riferimento di OpenCode e i sistemi operativi da supportare sono da fissare entro lo sprint S3 (questione Q8).])[
+    aperto: [La versione di riferimento di OpenCode e i sistemi operativi da supportare sono da fissare entro lo sprint S3 (questione Q8).])[
     #vd("Harness") open source per lo sviluppo assistito da LLM, usato da terminale, su cui SpecCheck si installa e di cui estende le funzioni senza modificarlo. È indicato dal capitolato e consigliato da Zucchetti; include già alcuni modelli gratuiti.
   ],
 
@@ -271,7 +272,7 @@
   ],
 
   voce("Modello di piccole dimensioni", cat: "Strumenti", fonte: ("CAP", "AdR", "VE-2026-11-13"), vedi: ("LLM",),
-    aperto: [modalità di accesso, limiti di costo e necessità di funzionare con i soli modelli piccoli sono da chiarire (questione Q7).])[
+    aperto: [Modalità di accesso, limiti di costo e necessità di funzionare con i soli modelli piccoli sono da chiarire (questione Q7).])[
     LLM con un numero di parametri contenuto, eseguibile su hardware più modesto e a costo minore, in genere meno capace di un modello di grandi dimensioni. Zucchetti mette a disposizione, su richiesta e con limiti di utilizzo, modelli open source di questo tipo eseguiti sulle proprie GPU (ad esempio Gemma e Qwen); è desiderabile documentare il comportamento delle verifiche anche con questi modelli.
   ],
 
@@ -280,7 +281,7 @@
   ],
 
   voce("Skill", cat: "Strumenti", fonte: ("CAP", "AdR"), vedi: ("Comando", "Tool", "Plugin"),
-    aperto: [è da chiarire con Zucchetti se le verifiche debbano partire anche in automatico tramite skill o solo con comandi espliciti (questione Q6).])[
+    aperto: [È da chiarire con Zucchetti se le verifiche debbano partire anche in automatico tramite skill o solo con comandi espliciti (questione Q6).])[
     File guida in linguaggio naturale che descrive all'LLM una procedura operativa. L'harness la attiva da sé quando la ritiene pertinente alla richiesta in corso.
   ],
 
@@ -293,7 +294,7 @@
   ],
 
   voce("Plugin", cat: "Strumenti", fonte: ("CAP", "AdR"), vedi: ("Tool", "Dashboard", "Deterministico"),
-    aperto: [non è ancora deciso se la componente deterministica sarà un plugin, un applicativo esterno o entrambi, né con quale linguaggio (questione Q5).])[
+    aperto: [Non è ancora deciso se la componente deterministica sarà un plugin, un applicativo esterno o entrambi, né con quale linguaggio (questione Q5).])[
     Componente software che amplia le capacità di OpenCode e si occupa di elaborazioni complesse. Il prodotto ne deve comprendere almeno uno; può produrre la dashboard in alternativa a un applicativo esterno richiamato da skill e comandi.
   ],
 
@@ -310,12 +311,12 @@
   ],
 
   voce("Mermaid", cat: "Strumenti", fonte: ("CAP", "AdR"), vedi: ("XMI", "PlantUML", "Diagramma dei casi d'uso"),
-    aperto: [il formato atteso per l'MVP è da concordare (questione Q1); va inoltre verificato come rappresentare in Mermaid un diagramma dei casi d'uso. Nell'incontro VE-2026-11-13 Zucchetti ha citato come accettabili anche PlantUML, immagini PNG e ASCII art.])[
+    aperto: [Il formato atteso per l'MVP è da concordare (questione Q1); va inoltre verificato come rappresentare in Mermaid un diagramma dei casi d'uso. Nell'incontro VE-2026-11-13 Zucchetti ha citato come accettabili anche PlantUML, immagini PNG e ASCII art.])[
     Linguaggio testuale per descrivere diagrammi, che vengono disegnati a partire dal testo e possono essere incorporati nei file Markdown. È uno dei due formati indicati dal capitolato per i diagrammi dei casi d'uso.
   ],
 
   voce("XMI", sigla: "XML Metadata Interchange", cat: "Strumenti", fonte: ("CAP", "AdR"), vedi: ("UML", "Mermaid"),
-    aperto: [vedi la voce #vd("Mermaid") (questione Q1).])[
+    aperto: [Vedi la voce #vd("Mermaid") (questione Q1).])[
     Formato standard basato su XML per scambiare modelli UML tra strumenti diversi. È il secondo formato indicato dal capitolato per i diagrammi dei casi d'uso.
   ],
 
@@ -332,7 +333,7 @@
   ],
 
   voce("Open source", cat: "Strumenti", fonte: ("CAP", "AdR"), vedi: ("Repository",),
-    aperto: [la licenza da adottare è da concordare con Zucchetti (questione Q12).])[
+    aperto: [La licenza da adottare è da concordare con Zucchetti (questione Q12).])[
     Detto di un software il cui codice sorgente è pubblicato con una licenza che ne permette a chiunque l'uso, lo studio, la modifica e la redistribuzione. È desiderabile che SpecCheck sia pubblicato in un repository pubblico con una licenza di questo tipo.
   ],
 
@@ -375,7 +376,7 @@
   ],
 
   voce("Proponente", cat: "Processo", fonte: ("CAP", "VE-2026-11-13"), vedi: ("Committente", "Capitolato"),
-    nota: [la _proponente_ definisce il prodotto e ne valuta l'aderenza alle attese; il #vd("Committente", [committente]) valuta il progetto ai fini del corso.])[
+    nota: [La _proponente_ definisce il prodotto e ne valuta l'aderenza alle attese; il #vd("Committente", [committente]) valuta il progetto ai fini del corso.])[
     Azienda che propone il capitolato e segue il gruppo durante il progetto: per il C9 è Zucchetti S.p.A., rappresentata da un referente. Prima di ogni revisione con i docenti il gruppo si confronta con la proponente per verificare che il lavoro corrisponda alle sue aspettative.
   ],
 
@@ -383,12 +384,12 @@
     Nel progetto didattico, i docenti del corso di Ingegneria del Software: ricevono le consegne ufficiali del gruppo e ne valutano l'avanzamento nelle revisioni.
   ],
 
-  voce("Candidatura", cat: "Processo", fonte: ("VI-2026-11-11", "NdP"), vedi: ("RTB", "Dichiarazione degli impegni"))[
-    Fase iniziale del progetto, in cui il gruppo valuta i capitolati e presenta lettera di presentazione, valutazione dei capitolati e dichiarazione degli impegni per ottenere l'assegnazione di un capitolato. I suoi documenti sono nella cartella `candidatura/`.
+  voce("Candidatura", cat: "Processo", fonte: ("VI-2026-11-11", "NdP"), vedi: ("RTB", "Dichiarazione degli Impegni"))[
+    Fase iniziale del progetto, in cui il gruppo valuta i capitolati e presenta _Lettera di Presentazione_, _Valutazione dei Capitolati_ e _Dichiarazione degli Impegni_ per ottenere l'assegnazione di un capitolato. I suoi documenti sono nella cartella `candidatura/`.
   ],
 
   voce("Revisione", cat: "Processo", fonte: ("NdP", "VE-2026-11-13"), vedi: ("RTB", "PB", "Versione"),
-    nota: [si parla di «revisione» anche per ogni modifica approvata di un documento, che ne incrementa la #vd("Versione", [versione]) e aggiunge una riga al #vd("Registro delle modifiche", [registro delle modifiche]).])[
+    nota: [Si parla di «revisione» anche per ogni modifica approvata di un documento, che ne incrementa la #vd("Versione", [versione]) e aggiunge una riga al #vd("Registro delle modifiche", [registro delle modifiche]).])[
     Momento di valutazione formale dell'avanzamento del progetto da parte dei docenti, al termine di un periodo di lavoro: le revisioni del progetto sono la #vd("RTB") e la #vd("PB").
   ],
 
@@ -420,12 +421,12 @@
     Momento, all'inizio di uno sprint, in cui il gruppo esamina come è andato lo sprint precedente (risultati, difficoltà, ore svolte) per migliorare il modo di lavorare.
   ],
 
-  voce("Preventivo", cat: "Processo", fonte: ("DI",), vedi: ("Consuntivo", "Dichiarazione degli impegni"))[
-    Stima iniziale di ore e costi del progetto, per ruolo e per periodo, riportata nella _Dichiarazione degli impegni_: 540 ore produttive in totale, 90 per componente.
+  voce("Preventivo", cat: "Processo", fonte: ("DI",), vedi: ("Consuntivo", "Dichiarazione degli Impegni"))[
+    Stima iniziale di ore e costi del progetto, per ruolo e per periodo, riportata nella _Dichiarazione degli Impegni_: 540 ore produttive in totale, 90 per componente.
   ],
 
-  voce("Consuntivo", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Preventivo", "Piano di progetto"))[
-    Rendiconto delle ore e dei costi effettivamente sostenuti in uno sprint, per componente e per ruolo, ricavato dalle issue e confrontato con il preventivo. È registrato nel verbale e nel _Piano di progetto_.
+  voce("Consuntivo", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Preventivo", "Piano di Progetto"))[
+    Rendiconto delle ore e dei costi effettivamente sostenuti in uno sprint, per componente e per ruolo, ricavato dalle issue e confrontato con il preventivo. È registrato nel verbale e nel _Piano di Progetto_.
   ],
 
   voce("Ruolo", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Responsabile", "Amministratore", "Analista", "Progettista", "Programmatore", "Verificatore"))[
@@ -436,12 +437,12 @@
     Ruolo che coordina il gruppo nello sprint: pianifica e assegna le attività, tiene i rapporti con la proponente e con i docenti attraverso l'indirizzo email del gruppo, aggiorna il registro delle ore e presenta il diario di bordo. È l'unico che approva il rilascio dei documenti.
   ],
 
-  voce("Amministratore", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Ruolo", "Repository", "Norme di progetto"))[
-    Ruolo che cura l'ambiente di lavoro del gruppo: strumenti, repository, sito, automazioni e tracciamento delle attività su GitHub, oltre alla stesura delle _Norme di progetto_. Può ricevere dal verbalizzante la delega a registrare le issue.
+  voce("Amministratore", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Ruolo", "Repository", "Norme di Progetto"))[
+    Ruolo che cura l'ambiente di lavoro del gruppo: strumenti, repository, sito, automazioni e tracciamento delle attività su GitHub, oltre alla stesura delle _Norme di Progetto_. Può ricevere dal verbalizzante la delega a registrare le issue.
   ],
 
-  voce("Analista", cat: "Processo", fonte: ("DI",), vedi: ("Ruolo", "Analisi dei requisiti"))[
-    Ruolo che studia il capitolato e il dominio, individua i casi d'uso e definisce i requisiti nell'_Analisi dei requisiti_. Concentra le proprie ore nel primo periodo, prima della RTB.
+  voce("Analista", cat: "Processo", fonte: ("DI",), vedi: ("Ruolo", "Analisi dei Requisiti"))[
+    Ruolo che studia il capitolato e il dominio, individua i casi d'uso e definisce i requisiti nell'_Analisi dei Requisiti_. Concentra le proprie ore nel primo periodo, prima della RTB.
   ],
 
   voce("Progettista", cat: "Processo", fonte: ("DI",), vedi: ("Ruolo", "Programmatore"))[
@@ -457,43 +458,43 @@
   ],
 
   voce("Verifica", cat: "Processo", fonte: ("NdP",), vedi: ("Verificatore", "Validazione", "Pull request"),
-    nota: [le _verifiche_ di SpecCheck (#vd("Verifica casi d'uso – requisiti", [casi d'uso – requisiti]) e #vd("Verifica requisiti – codice", [requisiti – codice])) sono invece funzioni del prodotto, che controllano gli artefatti del progetto verificato.])[
+    nota: [Le _verifiche_ di SpecCheck (#vd("Verifica casi d'uso – requisiti", [casi d'uso – requisiti]) e #vd("Verifica requisiti – codice", [requisiti – codice])) sono invece funzioni del prodotto, che controllano gli artefatti del progetto verificato.])[
     Processo che controlla che un prodotto del lavoro (documento o codice) sia corretto, coerente con le decisioni del gruppo e completo rispetto all'attività assegnata. Si svolge sulla pull request, prima del merge, ad opera di un verificatore diverso dall'autore.
   ],
 
-  voce("Validazione", cat: "Processo", fonte: ("NdP",), vedi: ("Verifica", "Piano di qualifica"))[
-    Processo che accerta che il prodotto finito soddisfi i requisiti e le attese della proponente. Criteri e modalità sono stabiliti nel _Piano di qualifica_.
+  voce("Validazione", cat: "Processo", fonte: ("NdP",), vedi: ("Verifica", "Piano di Qualifica"))[
+    Processo che accerta che il prodotto finito soddisfi i requisiti e le attese della proponente. Criteri e modalità sono stabiliti nel _Piano di Qualifica_.
   ],
 
   voce("Approvazione a rilascio", cat: "Processo", fonte: ("VI-2026-11-11", "VI-2026-11-16"), vedi: ("Responsabile", "Versione"))[
     Atto con cui il Responsabile in carica nello sprint autorizza la pubblicazione di un documento, dopo la verifica. È richiesta per ogni pubblicazione ed è riportata nel documento stesso.
   ],
 
-  voce("Way of working", cat: "Processo", fonte: ("VI-2026-11-11",), vedi: ("Norme di progetto",))[
-    Insieme delle regole e delle pratiche con cui il gruppo svolge il lavoro: strumenti, convenzioni, ruoli, processi di verifica. Per Hex4dev è descritto nelle _Norme di progetto_.
+  voce("Way of working", cat: "Processo", fonte: ("VI-2026-11-11",), vedi: ("Norme di Progetto",))[
+    Insieme delle regole e delle pratiche con cui il gruppo svolge il lavoro: strumenti, convenzioni, ruoli, processi di verifica. Per Hex4dev è descritto nelle _Norme di Progetto_.
   ],
 
-  voce("Norme di progetto", sigla: "NdP", cat: "Processo", fonte: ("NdP", "VI-2026-11-11"), vedi: ("Way of working", "Glossario"))[
+  voce("Norme di Progetto", sigla: "NdP", cat: "Processo", fonte: ("NdP", "VI-2026-11-11"), vedi: ("Way of working", "Glossario"))[
     Documento che descrive il #vd("Way of working", [way of working]) di Hex4dev: processi primari, di supporto e organizzativi, convenzioni sui documenti, sulla repository e sul versionamento. Si trova in `common/norme-di-progetto/`.
   ],
 
-  voce("Analisi dei requisiti", sigla: "AdR", cat: "Processo", fonte: ("AdR",), vedi: ("Requisito", "Caso d'uso", "Analista"))[
+  voce("Analisi dei Requisiti", sigla: "AdR", cat: "Processo", fonte: ("AdR",), vedi: ("Requisito", "Caso d'uso", "Analista"))[
     Documento che descrive che cosa deve fare SpecCheck: utenti, casi d'uso, requisiti con le loro fonti, tracciamento e questioni aperte da sottoporre alla proponente. È il riferimento per la progettazione e per i test. Si trova in `rtb/analisi-dei-requisiti/`.
   ],
 
-  voce("Piano di progetto", sigla: "PdP", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Preventivo", "Consuntivo", "Sprint"))[
+  voce("Piano di Progetto", sigla: "PdP", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Preventivo", "Consuntivo", "Sprint"))[
     Documento che pianifica il progetto sprint per sprint: attività, ruoli, scadenze, rischi, preventivo e consuntivo di ore e costi.
   ],
 
-  voce("Piano di qualifica", sigla: "PdQ", cat: "Processo", fonte: ("NdP", "AdR"), vedi: ("Verifica", "Validazione", "Copertura"))[
+  voce("Piano di Qualifica", sigla: "PdQ", cat: "Processo", fonte: ("NdP", "AdR"), vedi: ("Verifica", "Validazione", "Copertura"))[
     Documento che fissa gli obiettivi di qualità del prodotto e dei processi e le strategie di verifica e validazione, compresi i test di sistema e di accettazione e la soglia di copertura dei test.
   ],
 
-  voce("Glossario", cat: "Processo", fonte: ("VI-2026-11-11", "VI-2026-11-16", "NdP"), vedi: ("Norme di progetto",))[
+  voce("Glossario", cat: "Processo", fonte: ("VI-2026-11-11", "VI-2026-11-16", "NdP"), vedi: ("Norme di Progetto",))[
     Il presente documento: definisce in modo univoco i termini usati nei documenti del gruppo. Si trova in `common/glossario/`.
   ],
 
-  voce("Dichiarazione degli impegni", cat: "Processo", fonte: ("DI",), vedi: ("Preventivo", "Ruolo", "Candidatura"))[
+  voce("Dichiarazione degli Impegni", cat: "Processo", fonte: ("DI",), vedi: ("Preventivo", "Ruolo", "Candidatura"))[
     Documento della candidatura con cui il gruppo dichiara le ore che si impegna a svolgere, la loro ripartizione per ruolo e per periodo, il preventivo dei costi e la data di consegna.
   ],
 
@@ -553,8 +554,8 @@
     Tabella che precede l'indice di ogni documento e riporta, dalla più recente, le revisioni con versione, data, autore, verificatore e descrizione. Autore e verificatore di una revisione sono componenti diversi.
   ],
 
-  voce("Test automatico", cat: "Processo", fonte: ("CAP", "AdR"), vedi: ("Copertura", "Piano di qualifica", "Deterministico"),
-    aperto: [come trattare nei test i risultati non deterministici degli LLM è da chiarire con Zucchetti (questione Q9).])[
+  voce("Test automatico", cat: "Processo", fonte: ("CAP", "AdR"), vedi: ("Copertura", "Piano di Qualifica", "Deterministico"),
+    aperto: [Come trattare nei test i risultati non deterministici degli LLM è da chiarire con Zucchetti (questione Q9).])[
     Prova eseguita da un programma, senza intervento manuale, che controlla che il prodotto si comporti come atteso. Dall'MVP SpecCheck deve essere accompagnato da test automatici che ripetano i casi d'uso principali, così da poterlo verificare a ogni revisione.
   ],
 
@@ -578,26 +579,26 @@
 Il _Glossario_ definisce in modo univoco i termini che compaiono nei documenti di Hex4dev per il capitolato C9 – _SpecCheck_ di Zucchetti S.p.A. Serve a chi legge un documento del gruppo senza aver partecipato al lavoro che lo ha prodotto, e al gruppo stesso per usare ogni termine sempre con lo stesso significato.
 
 Il documento raccoglie tre famiglie di termini, indicate da un'etichetta accanto a ogni voce:
-- *Prodotto*: il dominio di SpecCheck, cioè la tracciabilità tra casi d'uso, specifiche e codice, e i concetti dell'_Analisi dei requisiti_ (#_conta("Prodotto") voci);
+- *Prodotto*: il dominio di SpecCheck, cioè la tracciabilità tra casi d'uso, specifiche e codice, e i concetti dell'_Analisi dei Requisiti_ (#_conta("Prodotto") voci);
 - *Strumenti*: le tecnologie su cui il prodotto si basa e quelle che il gruppo usa per lavorare (#_conta("Strumenti") voci);
 - *Processo*: l'organizzazione del progetto didattico e il _way of working_ del gruppo (#_conta("Processo") voci).
 
-Questa prima versione contiene #voci.len() voci, ricavate dai documenti già prodotti. Le definizioni di dominio dipendono in parte dalle questioni ancora aperte con la proponente: le voci interessate lo segnalano.
+Questa versione contiene #voci.len() voci, ricavate dai documenti già prodotti. Le definizioni di dominio dipendono in parte dalle questioni ancora aperte con la proponente: le voci interessate lo segnalano.
 
 == Come leggere una voce
 Le voci sono in ordine alfabetico e raggruppate per lettera iniziale. Ognuna riporta:
 - il *termine*, seguito tra parentesi dalla sigla o dalla forma estesa quando esiste, e la *famiglia* a cui appartiene;
-- la *definizione*, riferita all'uso del termine nel progetto; i termini in _corsivo_ rimandano ad altre voci e sono collegamenti cliccabili;
+- la *definizione*, riferita all'uso del termine nel progetto; i rimandi ad altre voci sono in #text(fill: colore-primario)[_corsivo colorato_] e sono collegamenti cliccabili, mentre il corsivo nero indica i titoli dei documenti o un termine messo in evidenza;
 - se il termine si presta a confusione, un riquadro *Da distinguere* che indica con quale altro significato non va confuso;
-- se la definizione dipende da un punto non ancora chiarito, un riquadro *Punto aperto* con il riferimento alla questione corrispondente dell'_Analisi dei requisiti_;
+- se la definizione dipende da un punto non ancora chiarito, un riquadro *Punto aperto* con il riferimento alla questione corrispondente dell'_Analisi dei Requisiti_;
 - la *fonte*, cioè il documento da cui il termine e la sua definizione derivano (sigle nella @tab-fonti), e i rimandi alle voci collegate.
 
 #figure(
   tab((left, left), (3.4cm, 1fr), ("Sigla", "Documento"), (
     [*CAP*], [Capitolato d'appalto C9 – _SpecCheck_, Zucchetti S.p.A., a.a. 2026/2027],
-    [*AdR*], [_Analisi dei requisiti_, Hex4dev, versione 0.1 del 2026-11-15],
-    [*NdP*], [_Norme di progetto_, Hex4dev, versione 0.3 del 2026-11-23],
-    [*DI*], [_Dichiarazione degli impegni_, Hex4dev, versione 2.0 del 2026-11-09],
+    [*AdR*], [_Analisi dei Requisiti_, Hex4dev, versione 0.1 del 2026-11-15],
+    [*NdP*], [_Norme di Progetto_, Hex4dev, versione 0.3 del 2026-11-23],
+    [*DI*], [_Dichiarazione degli Impegni_, Hex4dev, versione 2.0 del 2026-11-09],
     [*VE-2026-11-13*], [Verbale esterno del primo incontro con Zucchetti, 2026-11-13],
     [*VI-2026-11-11*], [Verbale interno del 2026-11-11],
     [*VI-2026-11-16*], [Verbale interno del 2026-11-16],
@@ -609,19 +610,19 @@ Le voci sono in ordine alfabetico e raggruppate per lettera iniziale. Ognuna rip
 ) <tab-fonti>
 
 == Aggiornamento del glossario
-Il glossario segue le regole di gestione della configurazione delle _Norme di progetto_: ogni modifica si sviluppa su un branch dedicato, è verificata in una pull request da un componente diverso dall'autore e aggiunge una riga al registro delle modifiche. In particolare:
+Il glossario segue le regole di gestione della configurazione delle _Norme di Progetto_: ogni modifica si sviluppa su un branch dedicato, è verificata in una pull request da un componente diverso dall'autore e aggiunge una riga al registro delle modifiche. In particolare:
 + chi introduce in un documento un termine tecnico o di dominio non ancora definito lo aggiunge al glossario nella stessa pull request, oppure apre una issue per farlo;
 + quando un punto aperto viene chiarito con la proponente, la voce è aggiornata e il riquadro rimosso, con un rimando al verbale esterno che riporta la risposta;
 + un termine che cambia significato non viene duplicato: la voce esistente è riscritta e la modifica descritta nel registro.
 
 == Riferimenti
 === Riferimenti normativi
-- _Norme di progetto_, Hex4dev, versione 0.3.
+- _Norme di Progetto_, Hex4dev, versione 0.3.
 - Capitolato d'appalto C9 – _SpecCheck: sviluppo di skill per OpenCode per la verifica della tracciabilità end-to-end da casi d'uso a requisiti e codice sorgente_, Zucchetti S.p.A.
 
 === Riferimenti informativi
-- _Analisi dei requisiti_, Hex4dev, versione 0.1.
-- _Dichiarazione degli impegni_, Hex4dev, versione 2.0.
+- _Analisi dei Requisiti_, Hex4dev, versione 0.1.
+- _Dichiarazione degli Impegni_, Hex4dev, versione 2.0.
 - Verbali interni VI-2026-11-11 e VI-2026-11-16; verbale esterno VE-2026-11-13.
 - OpenCode: #link("https://opencode.ai/"). OpenSpec: #link("https://openspec.dev/").
 - Conventional Commits 1.0.0: #link("https://www.conventionalcommits.org/en/v1.0.0/").
