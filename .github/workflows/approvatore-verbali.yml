@@ -1,46 +1,64 @@
-name: Aggiungi approvazione ai verbali
+name: Approvazione verbali
 
 on:
-  pull_request_review:
-    types: [submitted]
+  issue_comment:
+    types: [created]
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   approvazione:
+    # parte solo se il commento è su una PR e inizia con /approva
     if: >
-      github.event.review.state == 'approved' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/approva') &&
+      contains('OWNER,MEMBER,COLLABORATOR', github.event.comment.author_association)
     runs-on: ubuntu-latest
     env:
-      BASE_REF: ${{ github.event.pull_request.base.ref }}
-      APPROVATORE: ${{ github.event.review.user.login }}
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+      RESPONSABILE: ${{ github.event.comment.user.login }}
     steps:
-      - name: Checkout del branch della PR
+      - name: Info sulla PR
+        id: pr
+        run: |
+          gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --json headRefName,baseRefName,isCrossRepository > pr.json
+          # con le fork il push non funziona
+          if [ "$(jq -r .isCrossRepository pr.json)" = "true" ]; then
+            echo "PR da fork, non supportata"; exit 1
+          fi
+          echo "head=$(jq -r .headRefName pr.json)" >> "$GITHUB_OUTPUT"
+          echo "base=$(jq -r .baseRefName pr.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ steps.pr.outputs.head }}
           fetch-depth: 0
 
-      - name: Trova i verbali modificati nella PR
+      - name: File modificati e team-members
+        env:
+          BASE_REF: ${{ steps.pr.outputs.base }}
         run: |
           git fetch origin "$BASE_REF"
           git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" \
-            | grep -E '^rtb/verbali/.*\.typ$' > changed.txt || true
-          echo "Verbali trovati:"
-          cat changed.txt
+            | grep -E '\.typ$' > changed.txt || true
+          # il json lo prendo da main, nel branch potrebbe non esserci
+          git show "origin/$BASE_REF:sito/src/data/team-members.json" > /tmp/team-members.json
 
-      - name: Aggiungi la riga di approvazione
-        run: python3 scripts/aggiungi_approvatore.py "$APPROVATORE"
+      - name: Aggiungi approvazione
+        run: python3 scripts/aggiungi_approvatore.py "$RESPONSABILE" /tmp/team-members.json changed.txt
 
       - name: Commit e push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          xargs -r git add < changed.txt
+          git diff --name-only | xargs -r git add
           if git diff --cached --quiet; then
-            echo "Nessuna modifica da committare."
+            echo "Niente da committare"
           else
             git commit -m "docs(verbali): aggiunta approvazione a rilascio"
             git push
