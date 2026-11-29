@@ -16,11 +16,12 @@ def trova_nome(login):
 
 nome = trova_nome(login)
 if not nome:
-    print(f"ERRORE: '{login}' non trovato in team-members.json.")
+    print(f"ERRORE: {login} non è in team-members.json")
     sys.exit(1)
 
 
 def e_verbale(path, testo):
+    # deve stare in una cartella verbali, essere un .typ e importare il template
     in_cartella = re.search(r"(^|/)verbali/", path) is not None
     importa_template = re.search(r'#import\s+"[^"]*templates/verbale-[^"]*\.typ"', testo)
     return path.endswith(".typ") and in_cartella and importa_template is not None
@@ -34,18 +35,19 @@ for path in open(path_elenco).read().split():
 
     righe = testo.split("\n")
     if any(re.match(r"\s*approvazione\s*:", r) for r in righe):
-        print(f"{path}: approvazione già presente, salto.")
+        print(f"{path}: c'è già l'approvazione")
         continue
 
+    # la metto subito dopo verbalizzante, con la stessa indentazione
     for i, r in enumerate(righe):
         if re.match(r"\s*verbalizzante\s*:", r):
             indent = re.match(r"\s*", r).group()
             righe.insert(i + 1, f'{indent}approvazione: "{nome}",')
             break
     else:
-        print(f"ATTENZIONE: nessun campo 'verbalizzante' in {path}")
+        print(f"{path}: manca il campo verbalizzante")
         continue
 
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(righe))
-    print(f"{path}: aggiunta approvazione di {nome}.")
+    print(f"{path}: aggiunta approvazione di {nome}")
