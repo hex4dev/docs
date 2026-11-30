@@ -13,12 +13,13 @@
   sottotitolo: "OpenCode (CLI e desktop) e le skill di OpenSpec come modello per SpecCheck",
   gruppo: "Hex4dev",
   numero-gruppo: "14",
-  versione: "0.1",
-  data: "2026-11-29",
+  versione: "0.2",
+  data: "2026-11-30",
   uso: "Interno",
-  redattori: ("Francesco Bassani",),
+  redattori: ("Francesco Bassani", "Alessandro Ravenna"),
   verificatori: ("Matilde Pedrocchi", "Alessandro Zanier"),
   registro: (
+    ("0.2", "2026-11-30", "Alessandro Ravenna", "—", "Integrazioni dalla revisione: motivazione del focus su OpenSpec, avvertenze di installazione, modelli grandi, diagrammi come immagini, rischi su versioni e link simbolici"),
     ("0.1", "2026-11-29", "Francesco Bassani", "—", "Prima stesura: OpenCode V2 (CLI, desktop, punti di estensione) e focus sulle skill di OpenSpec 2"),
   ),
 )
@@ -67,6 +68,8 @@ Il documento risponde all'attività VI-2026-11-16-A9 (decisione D9 del verbale i
 
 + descrivere OpenCode, nella versione da terminale (CLI e TUI) e nell'app desktop, con attenzione ai punti di estensione che SpecCheck dovrà usare: skill, comandi, agenti, tool e plugin;
 + analizzare in dettaglio le skill di OpenSpec, che il capitolato C9 indica come esempio di architettura fatta di comandi, skill ed eseguibile di supporto, e ricavarne indicazioni per la progettazione di SpecCheck.
+
+Il capitolato propone di studiare anche altri strumenti: BMAD, Spec-kit e AI Unified Process per la gestione delle specifiche; Superpowers, agent-skills di Addy Osmani e «Grill me» di Matt Pocock come raccolte di skill. Il documento si concentra su OpenSpec perché è lo strumento che il capitolato indica come esempio di architettura.
 
 Il documento è di studio e non prende decisioni: le proposte della @cap-modello e le domande della @cap-aperti vanno discusse dal gruppo e, dove serve, con il proponente.
 
@@ -171,6 +174,11 @@ opencode --version                                 # nelle prove: opencode v2.4.
 
 Attenzione al nome del pacchetto npm: `opencode-ai` installa ancora la V1. Su Windows la documentazione indica di usare il binario o l'installer, non i gestori di pacchetti.
 
+Altri gestori di pacchetti hanno requisiti specifici:
+- con mise (`mise use -g opencode`) serve la versione 2026.10.9 o successiva: le precedenti installano OpenCode 1;
+- con Bun e pnpm va autorizzato lo script di postinstall che sceglie il binario nativo: `bun install -g --trust @opencode/cli` e `pnpm add -g --allow-build=@opencode/cli @opencode/cli`;
+- su Arch Linux il pacchetto AUR si chiama `opencode-beta` (`paru -S opencode-beta`).
+
 == Interfacce da terminale
 - `opencode [cartella]` apre la TUI completa sul progetto. Il collegamento a un provider si fa dalla TUI con `/connect`.
 - `opencode mini` apre un'interfaccia ridotta.
@@ -201,7 +209,7 @@ I sottocomandi più utili sono riassunti in @tab-cli.
 ) <tab-cli>
 
 == Modelli e provider
-I modelli si indicano nella forma `provider/modello`, con una variante opzionale dopo `#` (per esempio il livello di ragionamento). Oltre ai provider cloud sono integrati provider per modelli locali (per esempio LM Studio) ed è possibile configurare provider personalizzati con un `baseURL`. È la via per usare i modelli che Zucchetti mette a disposizione senza limiti, Gemma 4 26B e Qwen 3.8 27B, se esposti con un'API compatibile.
+I modelli si indicano nella forma `provider/modello`, con una variante opzionale dopo `#` (per esempio il livello di ragionamento). Oltre ai provider cloud sono integrati provider per modelli locali (per esempio LM Studio) ed è possibile configurare provider personalizzati con un `baseURL`. È la via per usare i modelli che Zucchetti mette a disposizione senza limiti, Gemma 4 26B e Qwen 3.8 27B, se esposti con un'API compatibile. Il capitolato prevede anche l'accesso a modelli grandi, con un tetto massimo di costo, senza indicare quali.
 
 #speccheck[Il capitolato chiede di verificare la solidità del prodotto anche con modelli ridotti. Con `opencode run --model <provider/modello> --format json` la stessa verifica si può ripetere su più modelli in modo scriptabile, il che rende possibile confrontare gli esiti tra modelli nei test automatici.]
 
@@ -362,7 +370,7 @@ export default Plugin.define({
 })
 ```
 
-#speccheck[Il plugin è il posto naturale della componente deterministica richiesta dal capitolato (RV-02, RV-03): parsing di Mermaid e XMI, confronto, calcolo degli esiti e dashboard. Gli hook `execute.after` sui tool di modifica permettono inoltre di registrare quali file l'agente tocca, cioè la verifica degli interventi sul codice suggerita dal referente il 2026-11-13. Va però messo in conto che l'API dei plugin è cambiata tra V1 e V2 e potrebbe cambiare ancora: un eseguibile esterno chiamato dal plugin limita la parte esposta a questi cambiamenti.]
+#speccheck[Il plugin è il posto naturale della componente deterministica richiesta dal capitolato (RV-02, RV-03): parsing di Mermaid e XMI, confronto, calcolo degli esiti e dashboard. Gli hook `execute.after` sui tool di modifica permettono inoltre di registrare quali file l'agente tocca, cioè la verifica degli interventi sul codice suggerita dal referente il 2026-11-13. Va però messo in conto che l'API dei plugin è cambiata tra V1 e V2 e potrebbe cambiare ancora: un eseguibile esterno chiamato dal plugin limita la parte esposta a questi cambiamenti. Il capitolato suggerisce anche di provare se i modelli leggono direttamente diagrammi salvati come immagini PNG o JPEG, e cita PlantUML e UMLet come strumenti UML: in quel caso la lettura passerebbe dal modello e non dal plugin.]
 
 == Server MCP
 OpenCode supporta server MCP locali e remoti (anche con OAuth), gestibili con `opencode mcp`. I loro tool sono raggiungibili di default tramite Code Mode (`execute`); con `codemode: false` vengono elencati direttamente al modello. MCP è un'alternativa al plugin per esporre tool scritti in qualsiasi linguaggio, ma il capitolato chiede esplicitamente almeno un plugin.
@@ -634,9 +642,9 @@ Senza anticipare decisioni di progettazione, l'analisi suggerisce due possibilit
     (
       [API di OpenCode in evoluzione rapida (V2 recente, plugin GUI sperimentali)], [Fissare la versione di riferimento; tenere la logica in un eseguibile esterno e il plugin sottile; test automatici che falliscano a ogni cambio di versione],
       [Materiale di studio riferito alla V1 o a OpenSpec 1.x], [Controllare sempre la versione delle fonti; aggiornare il Glossario],
-      [Confusione tra pacchetti (`opencode-ai` è la V1)], [Indicare nel manuale d'uso il comando di installazione esatto],
+      [Confusione tra pacchetti e versioni (`opencode-ai` è la V1; mise precedente alla 2026.10.9 installa la V1)], [Indicare nel manuale d'uso il comando di installazione esatto],
       [Skill in `.agents/skills/` condivise con altri strumenti e sostituite da `openspec update`], [Prefisso `speccheck-` per gli identificatori, mai modificare skill di terzi],
-      [Link simbolici su Windows (usati da OpenSpec)], [Script PowerShell che copia i file invece di collegarli],
+      [Link simbolici su Windows (usati da OpenSpec)], [Script PowerShell che copia i file invece di collegarli, come fa già OpenSpec nelle installazioni di progetto su Windows; altrimenti servono `core.symlinks` attivo in git e la Developer Mode],
       [Telemetria di OpenSpec attiva di default], [Disattivarla con `OPENSPEC_TELEMETRY=0` nei test e nella documentazione],
     ),
   ),
