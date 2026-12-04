@@ -108,6 +108,22 @@ Gli indici utilizzati per il monitoraggio della qualità di questo processo sono
 
 == Processi di supporto
 
+=== Documentazione
+Il processo di documentazione produce i documenti del progetto. La qualità si misura su due aspetti: la leggibilità e la correttezza ortografica. Entrambi si calcolano su ogni documento alla fine di ogni sprint, partendo dalla versione approvata più recente.
+
++ *MPC-GLP, (Indice di Gulpease)*: Leggibilità di un testo in italiano, su una scala da 0 a 100 in cui valori più alti indicano un testo più leggibile. Nella formula, frasi, lettere e parole sono i totali contati nel testo del documento. Dal calcolo sono esclusi copertina, registro delle modifiche, indice, tabelle, formule e blocchi di codice.
++ *MPC-CO (Correttezza Ortografica)*: Numero di errori di ortografia e grammatica per documento, rilevati con un correttore automatico. I termini del Glossario e i nomi propri sono aggiunti al dizionario del correttore, in modo che non vengano contati come errori.
+
+Gli indici utilizzati per il monitoraggio della qualità di questo processo sono i seguenti:
+#tabella(
+  (auto, 1fr, auto, 1fr, 1fr),
+  ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
+  (
+    [MPC-GLP], [Indice di Gulpease], [$89 + (300 times n_"frasi" - 10 times n_"lettere") / n_"parole"$], [], [],
+    [MPC-CO], [Correttezza Ortografica], [numero di errori per documento], [], [],
+  ),
+)
+
 == Processi organizzativi
 
 = Qualità di prodotto
