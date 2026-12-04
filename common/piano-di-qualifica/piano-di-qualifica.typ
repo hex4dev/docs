@@ -11,7 +11,7 @@
   redattori: ("Matilde Pedrocchi",),
   verificatori: (),
   registro: (
-    ("0.1", "2026-12-04", "Matilde Pedrocchi", "", "Stesura dello scheletro generale e della parte introduttiva del documento; prime ipotesi di indici per la qualità del processo di fornitura"),
+    ("0.1", "2026-12-04", "Matilde Pedrocchi", "", "Stesura dello scheletro generale e della parte introduttiva del documento; prime ipotesi di indici per la qualità del processo di fornitura, sviluppo e documentazione"),
   ),
 )
 
@@ -61,7 +61,7 @@ Le misure sono rilevate alla fine di ogni sprint, sono cumulate dall'inizio del 
 == Processi primari
 
 === Fornitura
-Il processo di fornitura comprende i rapporti con la proponente e col committente e il controllo di costi e tempi descritto nel Piano di Progetto. 
+Il processo di fornitura comprende i rapporti con la proponente e col committente e il controllo di costi e tempi descritto nel _Piano di Progetto_. 
 
 Gli indici utilizzati per il monitoraggio della qualità di questo processo sono i seguenti:
 + *MPC-PV (Planned Value)*: Valore in euro del lavoro preventivato per lo sprint, calcolato dalle ore previste di ogni componente per la tariffa del suo ruolo.
@@ -112,7 +112,7 @@ Gli indici utilizzati per il monitoraggio della qualità di questo processo sono
 Il processo di documentazione produce i documenti del progetto. La qualità si misura su due aspetti: la leggibilità e la correttezza ortografica. Entrambi si calcolano su ogni documento alla fine di ogni sprint, partendo dalla versione approvata più recente.
 
 + *MPC-GLP, (Indice di Gulpease)*: Leggibilità di un testo in italiano, su una scala da 0 a 100 in cui valori più alti indicano un testo più leggibile. Nella formula, frasi, lettere e parole sono i totali contati nel testo del documento. Dal calcolo sono esclusi copertina, registro delle modifiche, indice, tabelle, formule e blocchi di codice.
-+ *MPC-CO (Correttezza Ortografica)*: Numero di errori di ortografia e grammatica per documento, rilevati con un correttore automatico. I termini del Glossario e i nomi propri sono aggiunti al dizionario del correttore, in modo che non vengano contati come errori.
++ *MPC-CO (Correttezza Ortografica)*: Numero di errori di ortografia e grammatica per documento, rilevati con un correttore automatico. I termini del _Glossario_ e i nomi propri sono aggiunti al dizionario del correttore, in modo che non vengano contati come errori.
 
 Gli indici utilizzati per il monitoraggio della qualità di questo processo sono i seguenti:
 #tabella(
