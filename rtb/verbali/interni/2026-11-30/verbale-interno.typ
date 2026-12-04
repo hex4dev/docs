@@ -30,6 +30,7 @@
   ora-fine: "15:35",
   luogo: "Online (Discord)",
   verbalizzante: "Matilde Pedrocchi",
+  approvazione: "Matteo Angelini",
   presenti: (
     "Matteo Angelini",
     "Francesco Bassani",
