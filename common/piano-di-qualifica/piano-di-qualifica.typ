@@ -8,10 +8,10 @@
   versione: "0.1",
   data: "2026-11-29",
   uso: "Esterno",
-  redattori: ("Alessandro Zanier", "Matilde Pedrocchi"),
+  redattori: ("Matilde Pedrocchi",),
   verificatori: (),
   registro: (
-    ("0.1", "2026-11-29", "Matilde Pedrocchi", "", ""),
+    ("0.1", "2026-12-04", "Matilde Pedrocchi", "", "Stesura dello scheletro generale e della parte introduttiva del documento; prime ipotesi di indici per la qualità del processo di fornitura"),
   ),
 )
 
@@ -53,8 +53,45 @@ Per evitare ambiguità, tutti i termini tecnici e acronimi sono definiti nel _Gl
 - _T11 (Verifica e validazione: analisi dinamica)_, Prof. Tullio Vardanega, a.a. 2026/2027
 
 = Qualità di processo
+La qualità di processo misura la qualità del modo in cui il gruppo lavora.
+Per questo i processi del way of working descritti nelle _Norme di Progetto_, raggruppati secondo ISO/IEC 12207 in primari, di supporto e organizzativi, sono controllati con indici misurabili. \
+Ogni indice ha un codice nella forma MPC-sigla, una formula, una fonte dei dati e due soglie: il valore accettabile, sotto il quale il gruppo avvia un'azione correttiva, e il valore ottimo, che è l'obiettivo di riferimento. \
+Le misure sono rilevate alla fine di ogni sprint, sono cumulate dall'inizio del progetto e vengono riportate nel cruscotto di qualità.
 
 == Processi primari
+
+=== Fornitura
+Il processo di fornitura comprende i rapporti con la proponente e col committente e il controllo di costi e tempi descritto nel Piano di Progetto. 
+
+Gli indici utilizzati per questo processo sono i seguenti:
++ *MPC-PV, Planned Value*: Valore in euro del lavoro preventivato per lo sprint, calcolato dalle ore previste di ogni componente per la tariffa del suo ruolo.
++ *MPC-AC, Actual Cost*: Costo in euro realmente sostenuto, calcolato dalle ore effettive di ogni componente per la tariffa del suo ruolo.
++ *MPC-EV, Earned Value*: Valore in euro del lavoro completato nello sprint. Si ottiene moltiplicando il PV dello sprint per la quota di attività completate, ossia issue chiuse entro la fine dello sprint diviso issue pianificate per lo sprint, comprese quelle riportate dallo sprint precedente. Un'issue che resta aperta non genera EV nello sprint in cui è stata lavorata, e lo genera solo in quello in cui viene chiusa.
++ *MPC-CPI, Cost Performance Index*: Efficienza dei costi. Un valore maggiore di 1 indica che il lavoro completato costa meno del previsto.
++ *MPC-SPI, Schedule Performance Index*: Rispetto del calendario. Un valore maggiore di 1 indica che il gruppo è in anticipo sul piano.
++ *MPC-EAC, Estimate at Completion*: Costo finale stimato se il gruppo continua con la stessa efficienza dei costi.
++ *MPC-ETC, Estimate to Complete*: Costo ancora disponibile per completare il progetto.
++ *MPC-SO, Scostamento Ore*: Differenza percentuale tra le ore effettive e le ore previste dello sprint, misurato sull'insieme del gruppo.
++ *MPC-OPC, Ore per Componente*: Ore produttive cumulate da ciascun componente. Lo scarto è la differenza tra le ore di un componente e la media del gruppo. Il regolamento impone da 80 a 95 ore produttive per componente; il gruppo ne ha dichiarate 90 per tutti i componenti.
+
+#tabella(
+  (auto, 1fr, auto, 1fr, 1fr),
+  ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
+  (
+    [MPC-PV], [Planned Value], [$sum ("ore previste" times "tariffa del ruolo")$], table.cell(colspan: 2)[Dato di partenza, senza soglia propria],
+    [MPC-AC], [Actual Cost], [$sum ("ore effettive" times "tariffa del ruolo")$], table.cell(colspan: 2)[Dato di partenza, senza soglia propria],
+    [MPC-EV], [Earned Value], [$"PV" times "issue chiuse" / "issue pianificate"$], table.cell(colspan: 2)[Dato di partenza, senza soglia propria],
+    [MPC-CPI], [Cost Performance Index], [$"EV" / "AC"$], [], [],
+    [MPC-SPI], [Schedule Performance Index], [$"EV" / "PV"$], [], [],
+    [MPC-EAC], [Estimate at Completion], [$"costo totale preventivato alla candidatura" / "CPI"$], [], [],
+    [MPC-ETC], [Estimate to Complete], [$"EAC" - "AC"$], table.cell(colspan: 2)[Senza soglia propria, deriva da EAC],
+    [MPC-SO], [Scostamento Ore], [$("ore effettive" - "ore previste") / "ore previste" times 100$], [], [],
+    [MPC-OPC], [Ore per Componente], [ore cumulate del componente], [], [],
+  ),
+)
+
+=== Sviluppo
+Il processo di sviluppo comprende analisi dei requisiti, progettazione e codifica. 
 
 == Processi di supporto
 
