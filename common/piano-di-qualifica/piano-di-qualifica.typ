@@ -63,16 +63,16 @@ Le misure sono rilevate alla fine di ogni sprint, sono cumulate dall'inizio del 
 === Fornitura
 Il processo di fornitura comprende i rapporti con la proponente e col committente e il controllo di costi e tempi descritto nel Piano di Progetto. 
 
-Gli indici utilizzati per questo processo sono i seguenti:
-+ *MPC-PV, Planned Value*: Valore in euro del lavoro preventivato per lo sprint, calcolato dalle ore previste di ogni componente per la tariffa del suo ruolo.
-+ *MPC-AC, Actual Cost*: Costo in euro realmente sostenuto, calcolato dalle ore effettive di ogni componente per la tariffa del suo ruolo.
-+ *MPC-EV, Earned Value*: Valore in euro del lavoro completato nello sprint. Si ottiene moltiplicando il PV dello sprint per la quota di attività completate, ossia issue chiuse entro la fine dello sprint diviso issue pianificate per lo sprint, comprese quelle riportate dallo sprint precedente. Un'issue che resta aperta non genera EV nello sprint in cui è stata lavorata, e lo genera solo in quello in cui viene chiusa.
-+ *MPC-CPI, Cost Performance Index*: Efficienza dei costi. Un valore maggiore di 1 indica che il lavoro completato costa meno del previsto.
-+ *MPC-SPI, Schedule Performance Index*: Rispetto del calendario. Un valore maggiore di 1 indica che il gruppo è in anticipo sul piano.
-+ *MPC-EAC, Estimate at Completion*: Costo finale stimato se il gruppo continua con la stessa efficienza dei costi.
-+ *MPC-ETC, Estimate to Complete*: Costo ancora disponibile per completare il progetto.
-+ *MPC-SO, Scostamento Ore*: Differenza percentuale tra le ore effettive e le ore previste dello sprint, misurato sull'insieme del gruppo.
-+ *MPC-OPC, Ore per Componente*: Ore produttive cumulate da ciascun componente. Lo scarto è la differenza tra le ore di un componente e la media del gruppo. Il regolamento impone da 80 a 95 ore produttive per componente; il gruppo ne ha dichiarate 90 per tutti i componenti.
+Gli indici utilizzati per il monitoraggio della qualità di questo processo sono i seguenti:
++ *MPC-PV (Planned Value)*: Valore in euro del lavoro preventivato per lo sprint, calcolato dalle ore previste di ogni componente per la tariffa del suo ruolo.
++ *MPC-AC (Actual Cost)*: Costo in euro realmente sostenuto, calcolato dalle ore effettive di ogni componente per la tariffa del suo ruolo.
++ *MPC-EV (Earned Value)*: Valore in euro del lavoro completato nello sprint. Si ottiene moltiplicando il PV dello sprint per la quota di attività completate, ossia issue chiuse entro la fine dello sprint diviso issue pianificate per lo sprint, comprese quelle riportate dallo sprint precedente. Un'issue che resta aperta non genera EV nello sprint in cui è stata lavorata, e lo genera solo in quello in cui viene chiusa.
++ *MPC-CPI (Cost Performance Index)*: Efficienza dei costi. Un valore maggiore di 1 indica che il lavoro completato costa meno del previsto.
++ *MPC-SPI (Schedule Performance Index)*: Rispetto del calendario. Un valore maggiore di 1 indica che il gruppo è in anticipo sul piano.
++ *MPC-EAC (Estimate at Completion)*: Costo finale stimato se il gruppo continua con la stessa efficienza dei costi.
++ *MPC-ETC (Estimate to Complete)*: Costo ancora disponibile per completare il progetto.
++ *MPC-SO (Scostamento Ore)*: Differenza percentuale tra le ore effettive e le ore previste dello sprint, misurato sull'insieme del gruppo.
++ *MPC-OPC (Ore per Componente)*: Ore produttive cumulate da ciascun componente. Lo scarto è la differenza tra le ore di un componente e la media del gruppo. Il regolamento impone da 80 a 95 ore produttive per componente; il gruppo ne ha dichiarate 90 per tutti i componenti.
 
 #tabella(
   (auto, 1fr, auto, 1fr, 1fr),
@@ -92,6 +92,19 @@ Gli indici utilizzati per questo processo sono i seguenti:
 
 === Sviluppo
 Il processo di sviluppo comprende analisi dei requisiti, progettazione e codifica. 
+
+Gli indici utilizzati per il monitoraggio della qualità di questo processo sono i seguenti:
++ *MPC-RSI (Requirements Stability Index)*: Percentuale di requisiti che non cambiano da uno sprint al successivo. $R_t$ sono i requisiti presenti nell'ultima versione approvata dell'_Analisi dei Requisiti_ all'inizio dello sprint; $R_a$, $R_m$ e $R_r$ sono quelli aggiunti, modificati o rimossi durante lo sprint. I requisiti obbligatori derivano dal capitolato e non cambiano, quindi le variazioni riguardano soprattutto quelli desiderabili e opzionali.
++ *MPC-RTA (Requisiti con Test Associato)*: Percentuale di requisiti che hanno almeno un test corrispondente specificato nel _Piano di Qualifica_. Conta l'esistenza del test, non il suo superamento.
+
+#tabella(
+  (auto, 1fr, auto, 1fr, 1fr),
+  ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
+  (
+    [MPC-RSI], [Requirements Stability Index], [$(R_"tot" - (R_"agg" + R_"mod" + R_"rim")) / R_"tot" times 100$], [], [],
+    [MPC-RTA], [Requisiti con test associato], [$"requisiti con almeno un test" / "requisiti totali" times 100$], [], [],
+  ),
+)
 
 == Processi di supporto
 
