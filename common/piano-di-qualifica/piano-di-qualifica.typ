@@ -133,11 +133,39 @@ Il processo di verifica accerta che le attività di sviluppo non introducano err
   (auto, auto, 1fr, 1fr, 1fr),
   ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
   (
-    [MPC-TSR], [Test Success Rate], [$"test passati" / "test eseguiti" times 100$], [≥ 80%], [100%],
+    [MPC-TSR], [Test Success Rate], [$"test passati" / "test eseguiti" times 100$], [], [],
+  ),
+)
+
+=== Gestione della qualità
+
+Il processo di gestione della qualità controlla che gli obiettivi di qualità fissati in questo documento siano raggiunti.
+
++ *MPC-SMQ (Soddisfazione Metriche Qualità)*: Percentuale degli indici misurati nello sprint che sono entro la soglia accettabile. Il calcolo comprende tutti gli indici di processo e di prodotto con un valore disponibile. Quelli che in un determinato momento non sono disponibili vengono esclusi.
+
+#tabella(
+  (auto, 1fr, auto, 1fr, 1fr),
+  ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
+  (
+    [MPC-QMS], [Quality Metrics Satisfied], [$"indici entro la soglia accettabile" / "indici misurati" times 100$], [], [],
   ),
 )
 
 == Processi organizzativi
+
+=== Gestione dei processi
+
+Il processo di gestione dei processi coordina le attività del gruppo e controlla i rischi, che sono elencati nel Piano di Progetto.
+
++ *MPC-RIN* (Rischi Inattesi): Numero di rischi che si sono verificati nello sprint e che non erano presenti nella tabella dei rischi del _Piano di Progetto_ al momento in cui si sono verificati.
+
+#tabella(
+  (auto, 1fr, auto, 1fr, 1fr),
+  ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
+  (
+    [MPC-RIN], [Rischi inattesi], [numero di rischi verificatisi e non previsti nello sprint], [], [],
+  ),
+)
 
 = Qualità di prodotto
 
