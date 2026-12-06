@@ -110,7 +110,6 @@ Gli indici utilizzati per il monitoraggio della qualità di questo processo sono
 
 === Documentazione
 Il processo di documentazione produce i documenti del progetto. La qualità si misura su due aspetti: la leggibilità e la correttezza ortografica. Entrambi si calcolano su ogni documento alla fine di ogni sprint, partendo dalla versione approvata più recente.
-
 + *MPC-GLP, (Indice di Gulpease)*: Leggibilità di un testo in italiano, su una scala da 0 a 100 in cui valori più alti indicano un testo più leggibile. Nella formula, frasi, lettere e parole sono i totali contati nel testo del documento. Dal calcolo sono esclusi copertina, registro delle modifiche, indice, tabelle, formule e blocchi di codice.
 + *MPC-CO (Correttezza Ortografica)*: Numero di errori di ortografia e grammatica per documento, rilevati con un correttore automatico. I termini del _Glossario_ e i nomi propri sono aggiunti al dizionario del correttore, in modo che non vengano contati come errori.
 
@@ -121,6 +120,20 @@ Gli indici utilizzati per il monitoraggio della qualità di questo processo sono
   (
     [MPC-GLP], [Indice di Gulpease], [$89 + (300 times n_"frasi" - 10 times n_"lettere") / n_"parole"$], [], [],
     [MPC-CO], [Correttezza Ortografica], [numero di errori per documento], [], [],
+  ),
+)
+
+=== Verifica
+
+Il processo di verifica accerta che le attività di sviluppo non introducano errori. L'indice di processo misura l'esito dei test automatici.
+
++ *MPC-TSR (Test Success Rate)*: Percentuale di test automatici sul codice eseguiti che hanno esito positivo. Si calcola su tutta la suite di test alla fine di ogni sprint, dal primo sprint in cui esistono test automatici; fino ad allora il valore è non disponibile.
+
+#tabella(
+  (auto, auto, 1fr, 1fr, 1fr),
+  ([Codice], [Indice], [Formula], [Accettabile], [Ottimo]),
+  (
+    [MPC-TSR], [Test Success Rate], [$"test passati" / "test eseguiti" times 100$], [≥ 80%], [100%],
   ),
 )
 
