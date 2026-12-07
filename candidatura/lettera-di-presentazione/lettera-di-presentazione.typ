@@ -57,8 +57,8 @@ La repository della documentazione relativa alla candidatura è disponibile ai s
 - #link("https://hex4dev.github.io/docs/")[Vista web] della repository
 
 I documenti forniti sono:
-- #link("https://hex4dev.github.io/docs/pdf/candidatura/valutazione-capitolati/valutazione-capitolati.pdf")[Valutazione capitolati]
-- #link("https://hex4dev.github.io/docs/pdf/candidatura/dichiarazione-impegni/dichiarazione-impegni.pdf")[Dichiarazione degli impegni]
+- #link("https://hex4dev.github.io/docs/pdf/candidatura/valutazione-capitolati/valutazione-capitolati.pdf")[Valutazione Capitolati]
+- #link("https://hex4dev.github.io/docs/pdf/candidatura/dichiarazione-impegni/dichiarazione-impegni.pdf")[Dichiarazione degli Impegni]
 - Verbali degli incontri esterni con le aziende:
 	- #link("https://hex4dev.github.io/docs/pdf/candidatura/verbali/esterni/2026-10-28/verbale-esterno.pdf")[2026/10/28]
  - #link("https://hex4dev.github.io/docs/pdf/candidatura/verbali/esterni/2026-10-21/verbale-esterno.pdf")[2026/10/21]
