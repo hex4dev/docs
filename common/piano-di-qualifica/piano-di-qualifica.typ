@@ -11,7 +11,7 @@
   redattori: ("Matilde Pedrocchi",),
   verificatori: (),
   registro: (
-    ("0.1", "2026-12-04", "Matilde Pedrocchi", "", "Stesura dello scheletro generale e della parte introduttiva del documento; prime ipotesi di indici per la qualità del processo di fornitura, sviluppo e documentazione"),
+    ("0.1", "2026-12-04", "Matilde Pedrocchi", "", "Stesura dello scheletro generale, della parte introduttiva del documento e degli indici relativi alla qualità di processo"),
   ),
 )
 
