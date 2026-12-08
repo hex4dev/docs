@@ -385,7 +385,7 @@
   ],
 
   voce("Candidatura", cat: "Processo", fonte: ("VI-2026-11-11", "NdP"), vedi: ("RTB", "Dichiarazione degli Impegni"))[
-    Fase iniziale del progetto, in cui il gruppo valuta i capitolati e presenta _Lettera di Presentazione_, _Valutazione dei Capitolati_ e _Dichiarazione degli Impegni_ per ottenere l'assegnazione di un capitolato. I suoi documenti sono nella cartella `candidatura/`.
+    Fase iniziale del progetto, in cui il gruppo valuta i capitolati e presenta _Lettera di Presentazione_, _Valutazione Capitolati_ e _Dichiarazione degli Impegni_ per ottenere l'assegnazione di un capitolato. I suoi documenti sono nella cartella `candidatura/`.
   ],
 
   voce("Revisione", cat: "Processo", fonte: ("NdP", "VE-2026-11-13"), vedi: ("RTB", "PB", "Versione"),
@@ -417,7 +417,7 @@
     Insieme di sprint che porta a una revisione. Il periodo 1 (S1–S6) termina con la RTB, il periodo 2 (S7–S10) con la PB.
   ],
 
-  voce("Retrospettiva", cat: "Processo", fonte: ("VI-2026-11-16",), vedi: ("Sprint", "Consuntivo", "Diario di bordo"))[
+  voce("Retrospettiva", cat: "Processo", fonte: ("VI-2026-11-16",), vedi: ("Sprint", "Consuntivo", "Diario di Bordo"))[
     Momento, all'inizio di uno sprint, in cui il gruppo esamina come è andato lo sprint precedente (risultati, difficoltà, ore svolte) per migliorare il modo di lavorare.
   ],
 
@@ -433,7 +433,7 @@
     Funzione di progetto ricoperta da un componente in uno sprint. I ruoli sono sei: #vd("Responsabile"), #vd("Amministratore"), #vd("Analista"), #vd("Progettista"), #vd("Programmatore") e #vd("Verificatore"). Ogni componente ricopre un solo ruolo per sprint e nessuno ricopre lo stesso ruolo per più di due sprint consecutivi; in ogni sprint ci sono un solo Responsabile, un solo Amministratore e almeno un Verificatore.
   ],
 
-  voce("Responsabile", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Ruolo", "Approvazione a rilascio", "Diario di bordo"))[
+  voce("Responsabile", cat: "Processo", fonte: ("DI", "NdP"), vedi: ("Ruolo", "Approvazione a rilascio", "Diario di Bordo"))[
     Ruolo che coordina il gruppo nello sprint: pianifica e assegna le attività, tiene i rapporti con la proponente e con i docenti attraverso l'indirizzo email del gruppo, aggiorna il registro delle ore e presenta il diario di bordo. È l'unico che approva il rilascio dei documenti.
   ],
 
@@ -498,7 +498,7 @@
     Documento della candidatura con cui il gruppo dichiara le ore che si impegna a svolgere, la loro ripartizione per ruolo e per periodo, il preventivo dei costi e la data di consegna.
   ],
 
-  voce("Diario di bordo", cat: "Processo", fonte: ("NdP", "VI-2026-11-11"), vedi: ("Responsabile", "Retrospettiva"))[
+  voce("Diario di Bordo", cat: "Processo", fonte: ("NdP", "VI-2026-11-11"), vedi: ("Responsabile", "Retrospettiva"))[
     Breve resoconto presentato dal Responsabile dello sprint, che riassume attività completate, attività previste e difficoltà emerse. Il Responsabile può delegarne la stesura; i diari si trovano in `common/diari-di-bordo/AAAA-MM-GG/`.
   ],
 

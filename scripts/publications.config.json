@@ -1,7 +1,7 @@
 {
   "defaultSection": "rtb",
   "pinnedCategories": {
-    "candidatura": ["Dichiarazione impegni", "Valutazione capitolati"],
+    "candidatura": ["Dichiarazione Impegni", "Valutazione Capitolati"],
     "rtb": []
   },
   "pinnedDocuments": {
@@ -17,32 +17,32 @@
       "root": "common",
       "match": "^common/diari-di-bordo/(?<date>\\d{4}-\\d{2}-\\d{2})/diario-di-bordo\\.typ$",
       "section": "candidatura",
-      "category": "Diario di bordo",
-      "titleTemplate": "Diario di bordo — {date}",
+      "category": "Diario di Bordo",
+      "titleTemplate": "Diario di Bordo — {date}",
       "idTemplate": "diario-di-bordo-{date}"
     },
     {
       "root": "candidatura",
       "match": "^candidatura/verbali/esterni/(?<date>\\d{4}-\\d{2}-\\d{2})/verbale-esterno\\.typ$",
       "section": "candidatura",
-      "category": "Verbali esterni",
-      "titleTemplate": "Verbale esterno — {date}",
+      "category": "Verbali Esterni",
+      "titleTemplate": "Verbale Esterno — {date}",
       "idTemplate": "verbale-esterno-{date}"
     },
     {
       "root": "candidatura",
       "match": "^candidatura/verbali/interni/(?<date>\\d{4}-\\d{2}-\\d{2})/verbale-interno\\.typ$",
       "section": "candidatura",
-      "category": "Verbali interni",
-      "titleTemplate": "Verbale interno — {date}",
+      "category": "Verbali Interni",
+      "titleTemplate": "Verbale Interno — {date}",
       "idTemplate": "verbale-interno-{date}"
     },
     {
       "root": "candidatura",
       "match": "^candidatura/lettera-di-presentazione/lettera-di-presentazione\\.typ$",
       "section": "candidatura",
-      "category": "Lettera di presentazione",
-      "title": "Lettera di presentazione",
+      "category": "Lettera di Presentazione",
+      "title": "Lettera di Presentazione",
       "id": "lettera-di-presentazione",
       "readVersion": true
     },
@@ -50,8 +50,8 @@
       "root": "candidatura",
       "match": "^candidatura/valutazione-capitolati/valutazione-capitolati\\.typ$",
       "section": "candidatura",
-      "category": "Valutazione capitolati",
-      "title": "Valutazione capitolati",
+      "category": "Valutazione Capitolati",
+      "title": "Valutazione Capitolati",
       "id": "valutazione-capitolati",
       "readVersion": true
     },
@@ -59,8 +59,8 @@
       "root": "candidatura",
       "match": "^candidatura/dichiarazione-impegni/dichiarazione-impegni\\.typ$",
       "section": "candidatura",
-      "category": "Dichiarazione impegni",
-      "title": "Dichiarazione degli impegni",
+      "category": "Dichiarazione Impegni",
+      "title": "Dichiarazione degli Impegni",
       "id": "dichiarazione-impegni",
       "readVersion": true
     },
@@ -68,16 +68,16 @@
       "root": "rtb",
       "match": "^rtb/verbali/esterni/(?<date>\\d{4}-\\d{2}-\\d{2})/verbale-esterno\\.typ$",
       "section": "rtb",
-      "category": "Verbali esterni",
-      "titleTemplate": "Verbale esterno — {date}",
+      "category": "Verbali Esterni",
+      "titleTemplate": "Verbale Esterno — {date}",
       "idTemplate": "verbale-esterno-{date}"
     },
     {
       "root": "rtb",
       "match": "^rtb/verbali/interni/(?<date>\\d{4}-\\d{2}-\\d{2})/verbale-interno\\.typ$",
       "section": "rtb",
-      "category": "Verbali interni",
-      "titleTemplate": "Verbale interno — {date}",
+      "category": "Verbali Interni",
+      "titleTemplate": "Verbale Interno — {date}",
       "idTemplate": "verbale-interno-{date}"
     }
   ],
