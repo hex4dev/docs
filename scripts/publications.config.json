@@ -22,6 +22,15 @@
       "idTemplate": "diario-di-bordo-{date}"
     },
     {
+      "root": "common",
+      "match": "^common/glossario/glossario\\.typ$",
+      "section": "rtb",
+      "category": "Glossario",
+      "title": "Glossario",
+      "id": "glossario",
+      "readVersion": true
+    },
+    {
       "root": "candidatura",
       "match": "^candidatura/verbali/esterni/(?<date>\\d{4}-\\d{2}-\\d{2})/verbale-esterno\\.typ$",
       "section": "candidatura",
