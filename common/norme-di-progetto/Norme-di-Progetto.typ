@@ -4,12 +4,13 @@
   titolo: "Norme di progetto",
   sottotitolo: "Documentazione interna",
   numero-gruppo: "14",
-  versione: "0.3",
-  data: "2026-11-16",
+  versione: "0.4",
+  data: "2026-12-09",
   uso: "Interno",
-  redattori: ("Alessandro Zanier",),
-  verificatori: ("Andrea Nogara",),
+  redattori: ("Alessandro Zanier", "Andrea Nogara",),
+  verificatori: ("Andrea Nogara", "Matteo Angelini", "Alessandro Ravenna"),
   registro: (
+    ("0.4", "2026-12-09", "Andrea Nogara", "Alessandro Ravenna" "Aggiunte le convenzioni sui nomi dei documenti e la procedura di pianificazione degli sprint"),
     ("0.3", "2026-11-23", "Alessandro Zanier", "Andrea Nogara", "Chiarificazioni sul responsabile e sul processo di verifica"),
     ("0.2", "2026-11-20", "Alessandro Zanier", "Andrea Nogara", "Aggiunte le regole sulla struttura della repository, sui branch e sulla pianificazione degli sprint"),
     ("0.1", "2026-11-16", "Alessandro Zanier", "Andrea Nogara", "Prima stesura delle Norme di Progetto"),
@@ -41,8 +42,9 @@ viene aggiornato e la modifica viene tracciata nel registro.
    avvengono tramite email. Il Responsabile comunica la disponibilità del
    gruppo e condivide con i componenti gli accordi presi.
 3. Prima di ogni incontro il gruppo definisce l'ordine del giorno e identifica
-   il *verbalizzante*. Dopo l'incontro, il verbalizzante redige il _verbale
-   esterno_; un componente diverso lo verifica prima dell'invio al proponente.
+   il *verbalizzante*. Dopo l'incontro, il verbalizzante redige il _Verbale
+   Esterno_; un verificatore presente alla riunione lo verifica prima dell'invio al proponente.
+   Se all'incontro è presente un solo verificatore, egli non può essere il verbalizzante.
 4. Il *Responsabile* invia le comunicazioni e le consegne ufficiali ai docenti
    dall'indirizzo del gruppo, indicando la consegna e il collegamento alla
    documentazione pubblicata.
@@ -70,7 +72,7 @@ aggiunti a questa sezione prima di avviare le attività corrispondenti.
 3. In una revisione, *autore* e *verificatore* devono essere componenti del gruppo diversi.
 4. La repository è organizzata per funzione e fase:
    - `common/` contiene i documenti condivisi tra le fasi, come le _Norme di
-     progetto_, il _Glossario_ e i diari di bordo;
+     Progetto_, il _Glossario_ e i diari di bordo;
    - `candidatura/` contiene i documenti della candidatura, inclusi i verbali
      interni ed esterni;
    - `rtb/` contiene i documenti prodotti per la fase RTB;
@@ -94,13 +96,19 @@ aggiunti a questa sezione prima di avviare le attività corrispondenti.
    seguono la stessa struttura sotto `verbali/esterni/`.
 7. Il nome del gruppo è *Hex4dev*, con l'iniziale maiuscola. Le date seguono il
    formato *ISO 8601* `AAAA-MM-GG`.
-8. I verbali interni riportano partecipanti, ordine del giorno, resoconto,
+8. Nei nomi dei documenti si usa l'iniziale maiuscola per ogni sostantivo,
+   mentre articoli e preposizioni restano minuscoli, per esempio _Norme di
+   Progetto_, _Piano di Qualifica_ e _Diario di Bordo_. La regola vale nei
+   titoli e anche nel testo, quando il nome si riferisce a un documento. Si
+   applica ai documenti principali e non ai verbali già approvati a rilascio.
+   I nomi di file e cartelle restano in minuscolo, con trattini.
+9. I verbali interni riportano partecipanti, ordine del giorno, resoconto,
    decisioni, attività assegnate e prossima riunione, quando definita. Ogni
    attività indica responsabile e scadenza; se deriva da una decisione, il
    verbale collega i due elementi tramite i rispettivi identificativi.
-9. Il *Responsabile* dello sprint e presenta il _diario di bordo_, che riassume
+10. Il *Responsabile* dello sprint presenta il _Diario di Bordo_, che riassume
    attività completate, attività previste e difficoltà emerse.
-10. Il *Responsabile* può delegare la realizzazione del _diario di bordo_ ad un altro
+11. Il *Responsabile* può delegare la realizzazione del _Diario di Bordo_ ad un altro
    componente del gruppo in caso di necessità.
 
 == Gestione della configurazione
@@ -112,7 +120,7 @@ aggiunti a questa sezione prima di avviare le attività corrispondenti.
    `pull request` verso `main`. La pull request è collegata alla `issue`
    dell'attività. Dopo il merge, il branch viene cancellato; se serve un
    intervento successivo, può essere ricreato con lo stesso nome.
-3. La `issue` descrive l'attività, indica il responsabile e la scadenza, e viene eventualmente
+3. La `issue` descrive l'attività, indica l'assegnatario e la scadenza, e viene eventualmente
    aggiornata durante il lavoro. Al merge della pull request, la issue
    collegata viene chiusa.
 4. Ogni revisione di un documento aggiorna la versione in copertina e aggiunge
@@ -178,13 +186,18 @@ aggiunti a questa sezione prima di avviare le attività corrispondenti.
 == Sprint e ruoli
 
 1. Gli *sprint* durano due settimane. Alla riunione iniziale di ogni sprint il
-   gruppo fa il consuntivo dello sprint precedente, assegna i nuovi ruoli e
-   pianifica il lavoro; consuntivo e assegnazioni sono registrati nel verbale
-   e nel _Piano di Progetto_.
+   gruppo fa il consuntivo dello sprint precedente, e pianifica il lavoro
+   seguendo, nell'ordine, questi passi:
+   + si decidono le attività da svolgere nello sprint;
+   + si decidono i ruoli necessari a coprire le attività;
+   + si assegnano i ruoli ai componenti, secondo le regole di questa sezione;
+   + si assegnano le attività ai componenti in base al ruolo ricoperto.
+   Consuntivo e assegnazioni sono registrati nel verbale e nel _Piano di
+   Progetto_.
 2. Ogni componente ricopre un solo ruolo nello sprint. Ogni sprint prevede un
    solo *Responsabile*, un solo *Amministratore* e almeno un *Verificatore*.
 3. Nessuno ricopre lo stesso ruolo per più di due sprint consecutivi e nessuno
    verifica un proprio prodotto.
 4. Il *Responsabile* aggiorna a fine sprint le ore svolte da ciascun componente
    e per ruolo. Le assegnazioni successive considerano le ore già svolte e 
-   mantengono una rotazione equa dei ruoli.
+   da svolgere e mantengono una rotazione equa dei ruoli.
