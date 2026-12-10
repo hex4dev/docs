@@ -77,7 +77,7 @@ Nello Sprint 2 sono state realizzare action github per automatizzare l'approvazi
 In alcuni documenti sono assenti i nomi dei verificatori, mentre alcune pull requests sono ancora aperte a causa di minime correzioni necessarie ma mai effettuate (es.: spostare un file in una cartella differente). È quindi necessario un passaggio dei file passati per scovare e correggere queste problematiche.
 
 == Avvicinamento della fine dei diari di bordo progammati
-In calendario sono programmati altri due diari di bordo (il 14 e il 21 dicembre rispettivamente), sarà necessario informarsi sulle modalità con cui proseguiranno le attività e se necessario redigere un calendario di massima.
+In calendario sono programmati altri due diari di bordo (il 14 e il 21 dicembre rispettivamente), è necessario redigere il calendario di massima come richiesto ed informarsi sulle modalità con cui proseguiranno le attività.
 
 == Iniziare il PoC
 Nello Sprint 3 si inizai a lavorare sul PoC. È necessario continuare il Piano di Qualifica per la sezione riguardante la Qualità di Prodotto, e realizzare il cruscotto con i grafici degli indici. Se ne occuperanno Progettista, Programmatore e Analista.
