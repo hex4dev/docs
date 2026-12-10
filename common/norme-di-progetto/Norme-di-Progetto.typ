@@ -1,16 +1,17 @@
 #import "/templates/documento.typ": documento
 
 #show: documento.with(
-  titolo: "Norme di progetto",
+  titolo: "Norme di Progetto",
   sottotitolo: "Documentazione interna",
   numero-gruppo: "14",
   versione: "0.4",
-  data: "2026-12-09",
+  data: "2026-12-10",
   uso: "Interno",
-  redattori: ("Alessandro Zanier", "Andrea Nogara",),
+  redattori: ("Alessandro Zanier", "Andrea Nogara", "Matilde Pedrocchi"),
   verificatori: ("Andrea Nogara", "Matteo Angelini", "Alessandro Ravenna"),
   registro: (
-    ("0.4", "2026-12-09", "Andrea Nogara", "Alessandro Ravenna" "Aggiunte le convenzioni sui nomi dei documenti e la procedura di pianificazione degli sprint"),
+    ("0.5", "2026-12-10", "Matilde Pedrocchi", "Alessandro Ravenna", "Adattato il titolo alla convenzione sui nomi dei documenti, aggiunta sezione Glossario, divisi riferimenti tra normativi e informativi, aggiunto Regolamento del progetto didattico ai riferimenti normativi"),
+    ("0.4", "2026-12-09", "Andrea Nogara", "Alessandro Ravenna" ,"Aggiunte le convenzioni sui nomi dei documenti e la procedura di pianificazione degli sprint"),
     ("0.3", "2026-11-23", "Alessandro Zanier", "Andrea Nogara", "Chiarificazioni sul responsabile e sul processo di verifica"),
     ("0.2", "2026-11-20", "Alessandro Zanier", "Andrea Nogara", "Aggiunte le regole sulla struttura della repository, sui branch e sulla pianificazione degli sprint"),
     ("0.1", "2026-11-16", "Alessandro Zanier", "Andrea Nogara", "Prima stesura delle Norme di Progetto"),
@@ -26,10 +27,21 @@ documentazione e registra decisioni e attività. Si applicano a tutti i
 componenti del gruppo. Quando il gruppo approva una nuova regola, il documento
 viene aggiornato e la modifica viene tracciata nel registro.
 
+== Glossario
+
+Per evitare ambiguità, tutti i termini tecnici e acronimi sono definiti nel _Glossario_. I termini presenti in quest'ultimo saranno segnalati con la seguente forma: termine#super[G]. 
+
+
 == Riferimenti
 
-- Verbali interni del gruppo Hex4dev.
-- Dichiarazione degli Impegni del gruppo Hex4dev.
+=== Riferimenti normativi
+- _Regolamento del progetto didattico_, Prof. Tullio Vardanega, a.a. 2026/2027
+
+=== Riferimenti informativi
+
+- Verbali interni del gruppo Hex4dev
+- _Dichiarazione degli Impegni_, Hex4dev, versione 2.0
+
 
 = Processi primari
 
