@@ -9,6 +9,7 @@
   luogo: "Online (Zoom)",
   oggetto: "Chiarimenti su OpenCode, OpenSpec e obiettivi di POC e MVP",
   verbalizzante: "Alessandro Ravenna",
+  approvazione: "Alessandro Zanier",
   presenti-interni: ("Alessandro Ravenna", "Andrea Nogara", "Matilde Pedrocchi", "Francesco Bassani", "Matteo Angelini"),
   assenti-interni: ("Alessandro Zanier",),
   presenti-esterni: ("Gregorio Piccoli",),
