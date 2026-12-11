@@ -12,6 +12,7 @@
   redattori: ("Matilde Pedrocchi",),
   verificatori: ("Alessandro Zanier",),
   registro: (
+    ("0.2", "2026-12-05", "Matteo Angelini"  , "-"                , "Aggiunta secondo sprint e modifica codici dei rischi"),
     ("0.1", "2026-11-23", "Matilde Pedrocchi", "Alessandro Zanier", "Prima stesura del documento e aggiunta primo sprint"),
   ),
 )
@@ -135,10 +136,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
 
 == Rischi tecnologici
 
-=== R01 – Tecnologie nuove per il gruppo
+=== RT01 – Tecnologie nuove per il gruppo
 \
 #scheda-rischio(
-  "R01",
+  "RT01",
   "Tecnologie nuove per il gruppo",
   [Il gruppo non ha esperienza nell'estensione di OpenCode con skill, comandi e plugin, nella lettura di formati come Mermaid e XMI, né nell'uso di modelli di linguaggio all'interno di uno strumento di sviluppo. Il tempo di apprendimento può sottrarre ore alle attività produttive e causare errori e lunghe sessioni di debug.],
   "Alta",
@@ -146,10 +147,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [Nel primo sprint si sceglie un referente per ciascuna area (OpenCode e plugin, lettura dei formati, confronto con il modello di linguaggio, dashboard e installazione). Il referente è riportato nel Piano di Progetto e prepara materiale per gli altri componenti. Il PoC, tra S3 e S5, verifica la tenuta delle tecnologie scelte e OpenSpec è studiato come esempio di architettura.],
 )
 
-=== R02 – Risultati non deterministici
+=== RT02 – Risultati non deterministici
 \
 #scheda-rischio(
-  "R02",
+  "RT02",
   "Risultati non deterministici",
   [Le skill si appoggiano a un modello di linguaggio, quindi possono dare esiti diversi a ogni esecuzione, segnalare discrepanze inesistenti o non rilevarne di reali.],
   "Alta",
@@ -157,10 +158,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [Le parti che devono dare risultati ripetibili, cioè tracciamento e dashboard, sono affidate a un componente di appoggio (plugin o eseguibile), come richiede il capitolato. I risultati delle skill sono prodotti in forma strutturata, con il riferimento al punto del documento o del codice, e sono provati più volte su un progetto con discrepanze note.],
 )
 
-=== R03 – Strumenti in rapida evoluzione
+=== RT03 – Strumenti in rapida evoluzione
 \
 #scheda-rischio(
-  "R03",
+  "RT03",
   "Strumenti in rapida evoluzione",
   [OpenCode e gli strumenti collegati cambiano rapidamente: le interfacce per skill e plugin potrebbero variare durante il progetto, rendendo necessarie modifiche al codice già scritto.],
   "Media",
@@ -168,10 +169,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [Si fissa e si documenta una versione di riferimento di OpenCode. Le dipendenze da OpenCode sono concentrate in pochi punti del codice e gli aggiornamenti sono valutati a inizio sprint.],
 )
 
-=== R04 – Limiti dei modelli di linguaggio
+=== RT04 – Limiti dei modelli di linguaggio
 \
 #scheda-rischio(
-  "R04",
+  "RT04",
   "Limiti dei modelli di linguaggio",
   [I modelli di piccole dimensioni messi a disposizione da Zucchetti possono dare risultati più deboli, mentre sui modelli di grandi dimensioni c'è un limite massimo di costo.],
   "Media",
@@ -181,10 +182,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
 
 == Rischi legati ai requisiti
 
-=== R05 – Requisiti obbligatori non modificabili
+=== RR01 – Requisiti obbligatori non modificabili
 \
 #scheda-rischio(
-  "R05",
+  "RR01",
   "Requisiti obbligatori non modificabili",
   [Il progetto è esplorativo e i requisiti obbligatori non possono essere modificati in corso d'opera: un'ipotesi rivelatasi troppo ambiziosa lascerebbe poco margine di correzione.],
   "Alta",
@@ -192,10 +193,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [Il PoC su lettura dei diagrammi e confronto è svolto prima della RTB, come consiglia il capitolato. I requisiti obbligatori sono resi precisi e verificabili nell'Analisi dei Requisiti. I requisiti opzionali sono affrontati solo dopo l'MVP e abbandonati se il costo si avvicina al limite.],
 )
 
-=== R06 – Materiale da verificare mancante
+=== RR02 – Materiale da verificare mancante
 \
 #scheda-rischio(
-  "R06",
+  "RR02",
   "Materiale da verificare mancante",
   [Il capitolato non fornisce un progetto con casi d'uso, requisiti e codice di buona qualità su cui provare SpecCheck.],
   "Media",
@@ -203,10 +204,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [In S2 si sceglie un progetto preesistente o un esempio pubblico, come suggerisce il capitolato. Si prepara inoltre un piccolo progetto di prova con discrepanze inserite apposta. Più avanti si provano anche i documenti di questo progetto.],
 )
 
-=== R07 – Qualità della verifica difficile da misurare
+=== RR03 – Qualità della verifica difficile da misurare
 \
 #scheda-rischio(
-  "R07",
+  "RR03",
   "Qualità della verifica difficile da misurare",
   [Il capitolato non fissa soglie di accettazione e parla solo di adeguata copertura con test automatici; falsi positivi e falsi negativi delle skill sono difficili da quantificare.],
   "Media",
@@ -216,21 +217,21 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
 
 == Rischi organizzativi
 
-=== R08 – Festività, sessione d'esame e impegni individuali
+=== RO01 – Festività, sessione d'esame e impegni individuali
 \
 #scheda-rischio(
-  "R08",
+  "RO01",
   "Festività, sessione d'esame e impegni individuali",
-  [Le festività di fine anno, la sessione d'esame invernale e gli altri impegni dei componenti riducono la disponibilità oraria del gruppo.],
+  [Le festività, la sessione d'esame invernale e gli altri impegni dei componenti riducono la disponibilità oraria del gruppo.],
   "Alta",
   "Media",
   [Il preventivo prevede meno ore da S4 a S7, recuperate in S9 e S10. Un calendario condiviso delle indisponibilità è usato nell'assegnazione dei ruoli.],
 )
 
-=== R09 – Indisponibilità prolungata di un componente
+=== RO02 – Indisponibilità prolungata di un componente
 \
 #scheda-rischio(
-  "R09",
+  "RO02",
   "Indisponibilità prolungata di un componente",
   [Un componente può restare a lungo indisponibile per motivi personali, di salute o di studio, lasciando scoperte le attività che gli erano affidate.],
   "Media",
@@ -238,10 +239,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [Più componenti possono ricoprire lo stesso ruolo e nessun prodotto è affidato a una sola persona. Il lavoro è ripianificato e riportato nel Piano di Progetto.],
 )
 
-=== R10 – Squilibrio delle ore tra componenti o ruoli
+=== RO03 – Squilibrio delle ore tra componenti o ruoli
 \
 #scheda-rischio(
-  "R10",
+  "RO03",
   "Squilibrio delle ore tra componenti o ruoli",
   [La rotazione dei ruoli, decisa sprint per sprint, può portare a scarti di ore tra i componenti o rispetto alla ripartizione prevista per ruolo.],
   "Media",
@@ -249,10 +250,10 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [Ore e ruolo sono registrati e il registro per componente e per ruolo è aggiornato a ogni sprint. Le assegnazioni sono scelte in modo da ridurre gli scarti rispetto alle ore previste.],
 )
 
-=== R11 – Stime imprecise per inesperienza
+=== RO04 – Stime imprecise per inesperienza
 \
 #scheda-rischio(
-  "R11",
+  "RO04",
   "Stime imprecise per inesperienza",
   [Il gruppo non ha esperienza nella stima dell'impegno di attività nuove, per cui preventivi di sprint e di periodo possono risultare sovrastimati o sottostimati.],
   "Alta",
@@ -260,15 +261,26 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [A ogni sprint si redigono consuntivo e retrospettiva e si aggiorna il preventivo a finire nel Piano di Progetto, così da correggere le stime successive.],
 )
 
-=== R12 – Comunicazione con la proponente
+=== RO05 – Comunicazione con la proponente
 \
 #scheda-rischio(
-  "R12",
+  "RO05",
   "Comunicazione con la proponente",
   [Il capitolato non indica una cadenza di incontri né forme di supporto da parte di Zucchetti: chiarimenti e validazioni potrebbero arrivare in ritardo.],
   "Media",
   "Media",
   [In S1 si propone un allineamento ogni due settimane. Le domande sono raccolte e inviate per e-mail al referente indicato nel capitolato e i verbali esterni sono inviati alla proponente per approvazione.],
+)
+
+=== RO06 - Difficoltà di incontro interno
+\
+#scheda-rischio(
+  "RO06",
+  "Difficoltà di incontro interno",
+  [A causa di motivi personali, di studio, di malattia, o altri, uno o più componenti possono essere impossibilitati a partecipare alle riunioni settimanali. Se molti membri non possono partecipare alla riunione non è possibile prendere decisioni per il gruppo.],
+  "Media",
+  "Media",
+  [I membri evitano, per quanto possibile, di programmare impegni nelle fasce orarie degli incontri e avvisano in anticipo se assenti. Se manca la maggioranza, si valuta di riprogrammare o annullare la riunione. L'incontro di fine/inizio sprint non può essere annullata e può essere riprogrammata solo in casi eccezionali.]
 )
 
 = Stima dei costi di sviluppo
@@ -321,7 +333,7 @@ In fase di candidatura, all'interno del documento _Dichiarazione degli Impegni_,
 
 == Requirements and Technology Baseline
 Le attività previste per la revisione RTB (Requirements and Technology Baseline) sono le seguenti:
-- Analisi dei requisiti
+- Analisi dei Requisiti
 - Prima fase di progettazione
 - Sviluppo del PoC
 Di seguito è riportato un calendario di massima stabilito nella _Dichiarazione degli Impegni_.
@@ -415,9 +427,9 @@ Le attività che il gruppo prevede di svolgere sono:
 
 === Rischi attesi
 I rischi che il gruppo si aspetta di incontrare in questo sprint sono:
-- *R01 – Tecnologie nuove per il gruppo*: studio di OpenCode e dei suoi meccanismi di estensione
-- *R11 – Stime imprecise per inesperienza*: primo preventivo di sprint del gruppo
-- *R12 – Comunicazione con la proponente*: primo contatto con Zucchetti
+- *RT01 – Tecnologie nuove per il gruppo*: studio di OpenCode e dei suoi meccanismi di estensione
+- *RO04 – Stime imprecise per inesperienza*: primo preventivo di sprint del gruppo
+- *RO05 – Comunicazione con la proponente*: primo contatto con Zucchetti
 
 === Consuntivo
 #preventivo-sprint(
@@ -452,9 +464,9 @@ Durante questo sprint il gruppo ha speso 25,00 € in più rispetto a quanto pre
 
 === Rischi incontrati
 I rischi incontrati dal gruppo durante questo sprint sono:
-- *R01 – Tecnologie nuove per il gruppo*: lo studio di OpenCode sta richiedendo più tempo di quanto previsto
-- *R11 – Stime imprecise per inesperienza*: le ore produttive di alcuni ruoli, in particolare analisti e verificatori, sono state rispettivamente sottostimate e sovrastimate.
-I rischio R12 non è stato al momento incontrato. Con la proponente si è accordato un secondo incontro quando il gruppo avrà ulteriormente approfondito tecnologie e raccolto una quantità soddisfacente di casi d'uso, per poi discuterne insieme.
+- *RT01 – Tecnologie nuove per il gruppo*: lo studio di OpenCode sta richiedendo più tempo di quanto previsto
+- *RO04 – Stime imprecise per inesperienza*: le ore produttive di alcuni ruoli, in particolare analisti e verificatori, sono state rispettivamente sottostimate e sovrastimate.
+I rischio RO05 non è stato al momento incontrato. Con la proponente si è accordato un secondo incontro quando il gruppo avrà ulteriormente approfondito tecnologie e raccolto una quantità soddisfacente di casi d'uso, per poi discuterne insieme.
 
 === Retrospettiva
 Durante questo sprint sono state svolte tutte le attività programmate, con l'eccezione della ricerca di un progetto su cui poi effettuare la fase di verifica. Questa attività verrà riprogrammata per uno sprint successivo e dopo un ulteriore incontro con la proponente, siccome il gruppo ritiene che sia prematuro intraprenderla prima di aver approfondito a sufficienza le tecnologie richieste dal capitolato.
@@ -482,6 +494,120 @@ Il gruppo ha deciso che, per fare in modo che le pull request vengano visionate 
     [Rimanente prima dello sprint], [11.040,00 €],
     [Consuntivo sprint],            [955,00 €],
     [Preventivo a finire],          [10.085,00 €],
+  ),
+  kind: table,
+  supplement: [Tabella],
+  caption: [Preventivo e consuntivo dei costi],
+)
+== Sprint 2
+
+=== Informazioni generali e attività da svolgere
+
+#show figure: set block(breakable: true)
+#figure(
+  tab((center, center, center, center, left),
+    (3cm, 3cm, 5cm, 5cm),
+    ("Data inizio", "Data fine", "Ore preventivate", "Costo previsto"),
+    (
+      [2026-11-22], [2026-12-08], [39], [850,00 €],
+    ),
+  ),
+  kind: table,
+  supplement: [Tabella],
+  caption: [Sprint 1],
+) <tab-calendario>
+#show figure: set block(breakable: false)
+
+Le attività che il gruppo prevede di svolgere sono:
+- Secondo incontro con Zucchetti
+- Completamento dello studio del capitolato e del funzionamento di OpenCode e OpenSpec
+- Iniziare il Glossario
+- Verifica dei documenti prodotti nello sprint
+
+=== Preventivo
+#preventivo-sprint(
+  (
+    ("Responsabile", "Matteo Angelini", 6),
+    ("Amministratore", "Andrea Nogara", 7),
+    ("Analista", "Francesco Bassani", 8),
+    ("Analista", "Alessandro Ravenna", 8),
+    ("Verificatore", "Matilde Pedrocchi", 5),
+    ("Verificatore", "Alessandro Zanier", 5),
+  ),
+  [Preventivo dello Sprint 2],
+)
+
+=== Rischi attesi
+I rischi che il gruppo si aspetta di incontrare in questo sprint sono:
+- *RT01 – Tecnologie nuove per il gruppo*: studio di OpenCode e dei suoi meccanismi di estensione
+- *RO04 – Stime imprecise per inesperienza*: secondo preventivo di sprint del gruppo, ancora poca esperienza e attività in evoluzione
+
+=== Consuntivo
+#preventivo-sprint(
+  (
+    ("Responsabile", "Matteo Angelini", 5),
+    ("Amministratore", "Andrea Nogara", 6),
+    ("Analista", "Francesco Bassani", 7),
+    ("Analista", "Alessandro Ravenna", 7),
+    ("Verificatore", "Matilde Pedrocchi", 7),
+    ("Verificatore", "Alessandro Zanier", 5),
+  ),
+  [Consuntivo dello Sprint 2],
+)
+
+Durante questo sprint il gruppo ha speso 70 € in meno rispetto a quanto preventivato.
+
+#gantt(
+  "2026-11-23",
+  "2026-12-08",
+  (
+    (nome: "Organizzazione del secondo incontro con Zucchetti", inizio: "2026-11-29", fine: "2026-12-01", chi: "Matteo Angelini"),
+    (nome: "Piano di Progetto", inizio: "2026-12-05", fine: "2026-12-08", chi:"Matteo Angelini"),
+    (nome: "Norme di Progetto", inizio: "2026-11-23", fine: "2026-11-23", chi:"Alessandro Zanier"),
+    (nome: "Automazione approvazione del responsabile su GitHub", inizio: "2026-11-23", fine: "2026-11-29", chi:"Alessandro Zanier"),
+    (nome: "Analisi dei Requisiti (continuazione)", inizio: "2026-11-23", fine: "2026-11-26", chi:"Francesco Bassani, Alessandro Ravenna"),
+    (nome: "Glossario (continuazione)", inizio:"2026-11-23", fine:"2026-11-29", chi: "Francesco Bassani"),
+    (nome:"Studio OpenCode (continuazione)", inizio:"2026-11-23", fine:"2026-11-30", chi:"Francesco Bassani, Alessandro Ravenna"),
+    (nome: "Fine sprint", data: "2026-12-08", milestone: true),
+  ),
+  didascalia: [Diagramma di Gantt dello Sprint 2],
+)
+
+=== Rischi incontrati
+
+- *RO04 – Stime imprecise per inesperienza*: il gruppo è ancora inesperto e il lavoro effettivo differisce ancora dalle stime.
+- *RO01 – Festività, sessione d'esame e impegni individuali*: diversi membri hanno avuto impegni durante il ponte dell'Immacolata (7-8 dicembre) che si sono sovrapposti con le necessità del gruppo.
+- *RO06 - Difficoltà di incontro interno*: Diversi membri del gruppo si sono trovati impossibilitati a partecipare alla riunione programmata di lunedì 07/12/2026 a causa di impegni personali.
+
+Il rischio RT01 si considera superato nel contesto di questo sprint dalla produzione da parte di due membri del gruppo dell'overview su OpenCode. Il rischio si potrà ripresentare in sprint futuri con l'evoluzione delle attività sullo strumento.
+
+=== Retrospettiva
+
+Lo sprint è durato 2 giorni in più del previsto poiché a causa del ponte dell'Immacolata (7-8 dicembre) non è stato possibile incontrarsi nel giorno previsto ed è stato necessario rimandare la chiusura dello sprint.
+
+Il gruppo ha incontrato un rischio non noto in precedenza "Difficoltà di incontro interno". La riunione programmata il lunedì 07/12/2026, di chiusura dello sprint 2 e apertura dello sprint 3, ha avuto necessità di essere riprogrammata al giorno successivo ed in orario differente poiché la maggioranza dei membri del gruppo non sarebbe potuta essere presente a causa di impegni personali per il ponte dell'Immacolata. Ci si è resi conto che questo costituisce un rischio nuovo, non analizzato durante la prima stesura del Piano di Progetto. Nell'inserire il nuovo rischio nella sezione dedicata, ci si è inoltre accorti che la tipologia di codici usati nella prima stesura non permette estensibilità, e viene pertanto modificata opportunamente. Il gruppo concorda inoltre misure corretive adeguate per il nuovo rischio.
+
+=== Misure correttive
+
+Il gruppo decide, per evitare il ripetersi della necessità di riprogrammare all'ultimo minuto un incontro regolare, che ogni membro dà ampio anticipo (quando possibile) della propria incapacità a partecipare, e comunica tempestivamente date e/o orari alternativi per la valutazione del gruppo.
+
+=== Aggiornamento del preventivo a finire
+#figure(
+  table(
+    columns: (2fr, 1fr),
+    align: (left, center),
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { colore-primario } else if calc.odd(y) { luma(248) } else { white },
+    
+    table.header(
+      text(fill: white, weight: "bold")[Voce],
+      text(fill: white, weight: "bold")[Valore],
+    ),
+
+    [Preventivo iniziale],          [10.085,00 €],
+    [Rimanente prima dello sprint], [10.085,00 €],
+    [Consuntivo sprint],            [800,00 €],
+    [Preventivo a finire],          [9.285 €],
   ),
   kind: table,
   supplement: [Tabella],
