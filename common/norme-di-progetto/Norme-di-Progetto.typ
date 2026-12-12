@@ -170,7 +170,7 @@ aggiunti a questa sezione prima di avviare le attività corrispondenti.
    li corregge prima di una nuova verifica.
 3. Per la prima pubblicazione di un documento, il *Responsabile* dello sprint ne
    approva il rilascio dopo la verifica.
-4. Il *Verificatore* di un verbale relativo alla riunione deve aver partecipato alla stessa.
+4. Il *Verificatore* di un verbale relativo alla riunione deve aver partecipato alla stessa. Nel caso nessun *Verificatore* abbia partecipato alla riunione corrispondente al verbale, può verificare un altro membro che abbia partecipato alla riunione che non ricopre il ruolo di *Verificatore* nello sprint.
 
 == Qualità e validazione
 
