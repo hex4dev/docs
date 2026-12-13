@@ -36,7 +36,7 @@
   ora-fine: "16:00",
   luogo: "Online (Discord)",
   verbalizzante: "Matteo Angelini",
-  approvazione: "",
+  approvazione: "Alessandro Zanier",
   presenti: (
     "Matteo Angelini",
     "Francesco Bassani",
