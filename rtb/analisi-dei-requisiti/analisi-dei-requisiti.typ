@@ -20,11 +20,11 @@
   data: "2026-11-26",
   uso: "Esterno",
   redattori: ("Francesco Bassani", "Alessandro Ravenna"),
-  verificatori: (),
+  verificatori: ("Matilde Pedrocchi",),
   registro: (
-    ("1.0", "2026-11-27", "Matteo Angelini", "—", "Approvazione al rilascio"),
-    ("0.2", "2026-11-26", "Alessandro Ravenna", "—", "Correzione generale (date e riferimenti); rimozione della sezione sulle questioni aperte e dei relativi rimandi"),
-    ("0.1", "2026-11-15", "Francesco Bassani", "—", "Prima bozza: descrizione del prodotto, casi d'uso, requisiti e tracciamento ricavati dal capitolato"),
+    ("0.3", "2026-12-13", "Matilde Pedrocchi", "Alessandro Ravenna", "Correzioni al registro delle modifiche: aggiunto il nome di un verificatore mancante e eliminata un'approvazione al rilascio data erroneamente"),
+    ("0.2", "2026-11-26", "Alessandro Ravenna", "Matilde Pedrocchi", "Correzione generale (date e riferimenti); rimozione della sezione sulle questioni aperte e dei relativi rimandi"),
+    ("0.1", "2026-11-15", "Francesco Bassani", "Matilde Pedrocchi", "Prima bozza: descrizione del prodotto, casi d'uso, requisiti e tracciamento ricavati dal capitolato"),
   ),
 )
 
