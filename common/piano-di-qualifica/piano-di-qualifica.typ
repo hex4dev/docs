@@ -9,7 +9,7 @@
   data: "2026-11-29",
   uso: "Esterno",
   redattori: ("Matilde Pedrocchi",),
-  verificatori: ("Alessandro Zanier"),
+  verificatori: ("Alessandro Zanier",),
   registro: (
     ("0.1", "2026-12-04", "Matilde Pedrocchi", "Alessandro Zanier", "Stesura dello scheletro generale, della parte introduttiva del documento e degli indici relativi alla qualità di processo"),
   ),

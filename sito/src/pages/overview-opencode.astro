@@ -1,0 +1,64 @@
+---
+import documents from '../data/generated-documents.json';
+import { siteUrl } from '../utils/urls.js';
+import '../styles/global.css';
+
+const overview = documents.find((document) => document.id === 'overview-opencode');
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Overview di OpenCode del gruppo 14 — Hex4dev." />
+    <meta name="theme-color" content="#554AB6" />
+    <title>Overview OpenCode | Hex4dev</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="https://github.com/hex4dev" target="_blank" rel="noopener noreferrer" aria-label="Organizzazione GitHub Hex4dev">
+          <img src={siteUrl('assets/hex4dev_logo.png')} alt="" width="80" height="80" />
+          <span>Hex4dev</span>
+        </a>
+        <a class="repository-link" href="https://github.com/hex4dev/docs" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-heading" aria-labelledby="page-title">
+        <p><a href={siteUrl('')}>← Torna ai documenti</a></p>
+        <h1 id="page-title">Overview OpenCode</h1>
+      </section>
+
+      <section class="archive" aria-labelledby="archive-title">
+        <div class="archive-heading">
+          <h2 id="archive-title">Documento</h2>
+        </div>
+
+        <div class="document-list">
+          {overview ? (
+            <article class="document-row">
+              <div class="document-main">
+                <div class="document-title-line">
+                  <h2 class="diary-title">{overview.title}</h2>
+                  {overview.version && <span class="version-badge">v{overview.version}</span>}
+                </div>
+              </div>
+              <div class="document-actions" aria-label={`Azioni per ${overview.title}`}>
+                <a class="action-link action-primary" href={siteUrl(overview.pdfPath)} target="_blank" rel="noopener noreferrer">Apri</a>
+              </div>
+            </article>
+          ) : (
+            <p class="empty-state">Il documento non è ancora disponibile.</p>
+          )}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner"><span>Hex4dev · Gruppo 14</span></div>
+    </footer>
+  </body>
+</html>
