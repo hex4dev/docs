@@ -23,11 +23,38 @@
     },
     {
       "root": "common",
+      "match": "^common/norme-di-progetto/norme-di-progetto\\.typ$",
+      "section": "rtb",
+      "category": "Norme di Progetto",
+      "title": "Norme di Progetto",
+      "id": "norme-di-progetto",
+      "readVersion": true
+    },
+    {
+      "root": "common",
       "match": "^common/glossario/glossario\\.typ$",
       "section": "rtb",
       "category": "Glossario",
       "title": "Glossario",
       "id": "glossario",
+      "readVersion": true
+    },
+    {
+      "root": "common",
+      "match": "^common/piano-di-progetto/piano-di-progetto\\.typ$",
+      "section": "rtb",
+      "category": "Piano di Progetto",
+      "title": "Piano di Progetto",
+      "id": "piano-di-progetto",
+      "readVersion": true
+    },
+    {
+      "root": "common",
+      "match": "^common/piano-di-qualifica/piano-di-qualifica\\.typ$",
+      "section": "rtb",
+      "category": "Piano di Qualifica",
+      "title": "Piano di Qualifica",
+      "id": "piano-di-qualifica",
       "readVersion": true
     },
     {
@@ -71,6 +98,24 @@
       "category": "Dichiarazione Impegni",
       "title": "Dichiarazione degli Impegni",
       "id": "dichiarazione-impegni",
+      "readVersion": true
+    },
+    {
+      "root": "rtb",
+      "match": "^rtb/analisi-dei-requisiti/analisi-dei-requisiti\\.typ$",
+      "section": "rtb",
+      "category": "Analisi dei Requisiti",
+      "title": "Analisi dei Requisiti",
+      "id": "analisi-dei-requisiti",
+      "readVersion": true
+    },
+    {
+      "root": "candidatura",
+      "match": "^rtb/analisi-dei-requisiti/overview-opencode\\.typ$",
+      "section": "rtb",
+      "category": "Overview OpenCode",
+      "title": "Overview Opencode",
+      "id": "overview-opencode",
       "readVersion": true
     },
     {
