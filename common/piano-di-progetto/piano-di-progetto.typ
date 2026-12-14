@@ -10,9 +10,9 @@
   data: "2026-11-23",
   uso: "Esterno",
   redattori: ("Matilde Pedrocchi",),
-  verificatori: ("Alessandro Zanier",),
+  verificatori: ("Alessandro Zanier", "Alessandro Ravenna"),
   registro: (
-    ("0.2", "2026-12-05", "Matteo Angelini"  , "-"                , "Aggiunta secondo sprint e modifica codici dei rischi"),
+    ("0.2", "2026-12-05", "Matteo Angelini"  , "Alessandro Ravenna" , "Aggiunta secondo sprint e modifica codici dei rischi"),
     ("0.1", "2026-11-23", "Matilde Pedrocchi", "Alessandro Zanier", "Prima stesura del documento e aggiunta primo sprint"),
   ),
 )
