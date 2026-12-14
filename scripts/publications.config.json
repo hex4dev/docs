@@ -110,7 +110,7 @@
       "readVersion": true
     },
     {
-      "root": "candidatura",
+      "root": "rtb",
       "match": "^rtb/analisi-dei-requisiti/overview-opencode\\.typ$",
       "section": "rtb",
       "category": "Overview OpenCode",

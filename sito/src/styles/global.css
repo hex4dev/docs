@@ -225,6 +225,7 @@ main { padding-top: 40px; }
 .footer-inner { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--outline); padding-top: 4px; }
 .footer-inner a { color: var(--primary-dark); text-decoration: none; }
 .footer-inner a:hover { text-decoration: underline; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 @media (max-width: 700px) {
   .header-inner, main, .footer-inner { width: min(100% - 32px, 960px); }
