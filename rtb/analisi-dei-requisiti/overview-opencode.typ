@@ -13,14 +13,15 @@
   sottotitolo: "OpenCode (CLI e desktop) e le skill di OpenSpec come modello per SpecCheck",
   gruppo: "Hex4dev",
   numero-gruppo: "14",
-  versione: "0.2",
-  data: "2026-11-30",
+  versione: "0.3",
+  data: "2026-12-15",
   uso: "Interno",
-  redattori: ("Francesco Bassani", "Alessandro Ravenna"),
-  verificatori: ("Matilde Pedrocchi", "Alessandro Zanier"),
+  redattori: ("Francesco Bassani", "Alessandro Ravenna, Matilde Pedrocchi"),
+  verificatori: ("Matilde Pedrocchi", "Alessandro Zanier, Alessandro Ravenna"),
   registro: (
-    ("0.2", "2026-11-30", "Alessandro Ravenna", "—", "Integrazioni dalla revisione: motivazione del focus su OpenSpec, avvertenze di installazione, modelli grandi, diagrammi come immagini, rischi su versioni e link simbolici"),
-    ("0.1", "2026-11-29", "Francesco Bassani", "—", "Prima stesura: OpenCode V2 (CLI, desktop, punti di estensione) e focus sulle skill di OpenSpec 2"),
+    ("0.3", "2026-12-15", "Matilde Pedrocchi", "Alessandro Ravenna", "Correzioni al registro delle modifiche: aggiunta di un verificatore mancante"),
+    ("0.2", "2026-11-30", "Alessandro Ravenna", "Matilde Pedrocchi", "Integrazioni dalla revisione: motivazione del focus su OpenSpec, avvertenze di installazione, modelli grandi, diagrammi come immagini, rischi su versioni e link simbolici"),
+    ("0.1", "2026-11-29", "Francesco Bassani", "Matilde Pedrocchi", "Prima stesura: OpenCode V2 (CLI, desktop, punti di estensione) e focus sulle skill di OpenSpec 2"),
   ),
 )
 
