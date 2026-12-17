@@ -1,0 +1,17 @@
+name: Controllo versione e data dei documenti
+
+on:
+  pull_request:
+    paths: ['**.typ']
+
+permissions:
+  contents: read
+
+jobs:
+  controlla:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Versione e data coincidono con l'ultima riga del registro
+        run: python3 scripts/sincronizza_versione.py --check
