@@ -129,6 +129,58 @@ jobs:
             const row = `    ("${nextVersion}", "${date}", "${escapedName}", "—", "Approvazione al rilascio"),\n`;
             source = source.slice(0, registerStart) + row + source.slice(registerStart);
 
+            // Aggiunge il Responsabile al campo `approvazione` dell'intestazione,
+            // conservando i nomi già presenti.
+            const header = /\bdocumento\.with\(/.exec(source);
+            if (!header) throw new Error('Impossibile individuare `documento.with(` nel file.');
+            const argsStart = header.index + header[0].length;
+            // stringhe e commenti sono token interi: parentesi e virgole al loro interno non contano
+            const token = /"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[()\[\]{},]|(?<![\w-])approvazione\s*:/g;
+            token.lastIndex = argsStart;
+            let depth = 0;
+            let valueStart = null;
+            let valueEnd = null;
+            for (let t = token.exec(source); t; t = token.exec(source)) {
+              const text = t[0];
+              if (['(', '[', '{'].includes(text)) depth++;
+              else if ([')', ']', '}'].includes(text)) {
+                if (depth === 0) {
+                  if (valueStart !== null) valueEnd = t.index;
+                  break;
+                }
+                depth--;
+              } else if (depth === 0 && text === ',' && valueStart !== null) {
+                valueEnd = t.index;
+                break;
+              } else if (depth === 0 && text.startsWith('approvazione')) {
+                valueStart = t.index + text.length;
+              }
+            }
+
+            const stringPattern = /"((?:\\.|[^"\\])*)"/g;
+            const rawValue = valueStart === null ? '' : source.slice(valueStart, valueEnd ?? valueStart);
+            const value = rawValue.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '$1');
+            // fuori dalle stringhe sono ammessi solo parentesi, virgole, trattini e none
+            if (valueStart !== null && (valueEnd === null || !/^(?:none|[\s(),\-–—])*$/.test(value.replace(stringPattern, '')))) {
+              throw new Error('Il campo `approvazione` ha un formato non riconosciuto.');
+            }
+            // "", " " e "-" sono segnaposto e vengono scartati
+            const approvers = [...value.matchAll(stringPattern)]
+              .map(item => item[1].replace(/\\(.)/g, '$1').trim())
+              .filter(name => !/^[-–—]*$/.test(name));
+            const newApprover = responsible.name.trim();
+            if (!approvers.includes(newApprover)) approvers.push(newApprover);
+            const quoted = approvers.map(name => `"${name.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`);
+            // con un solo nome la virgola finale serve: senza, Typst lo legge come stringa e non come lista
+            const list = quoted.length === 1 ? `(${quoted[0]},)` : `(${quoted.join(', ')})`;
+
+            if (valueStart === null) {
+              const eol = source.includes('\r\n') ? '\r\n' : '\n';
+              source = source.slice(0, argsStart) + `${eol}  approvazione: ${list},` + source.slice(argsStart);
+            } else {
+              source = source.slice(0, valueStart) + ` ${list}` + rawValue.match(/\s*$/)[0] + source.slice(valueEnd);
+            }
+
             const blob = await github.rest.git.createBlob({ owner, repo, content: source, encoding: 'utf-8' });
             const tree = await github.rest.git.createTree({
               owner, repo, base_tree: commit.data.tree.sha,
