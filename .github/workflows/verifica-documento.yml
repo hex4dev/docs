@@ -1,0 +1,138 @@
+name: Verifica documenti
+
+# Uso, come commento sulla PR: /verifica-documento [percorso/file.typ]
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: verifica-documento-${{ github.event.issue.number }}
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  verifica:
+    if: >
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/verifica-documento') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aggiungi il verificatore
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const number = context.issue.number;
+            const match = context.payload.comment.body.trim().match(/^\/verifica-documento(?:\s+(.+))?$/);
+            if (!match) throw new Error('Usa `/verifica-documento [percorso/file.typ]`.');
+
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            if (pr.state !== 'open') throw new Error('La pull request deve essere aperta.');
+            if (pr.head.repo?.full_name !== `${owner}/${repo}`) throw new Error('Le pull request da fork non sono supportate.');
+
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: number, per_page: 100 });
+            const documents = files
+              .filter(f => f.status !== 'removed' && f.filename.endsWith('.typ') && !/(^|\/)(templates|verbali)\//.test(f.filename))
+              .map(f => f.filename);
+            const path = match[1]?.trim() ?? (documents.length === 1 ? documents[0] : null);
+            if (!path) throw new Error(`Trovati ${documents.length} documenti modificati: specifica il percorso nel comando.`);
+            if (!documents.includes(path)) throw new Error('Il percorso deve essere un documento .typ modificato nella PR.');
+
+            const { data: teamFile } = await github.rest.repos.getContent({ owner, repo, path: 'sito/src/data/team-members.json', ref: pr.base.sha });
+            const team = JSON.parse(Buffer.from(teamFile.content, 'base64').toString('utf8'));
+            const login = context.payload.comment.user.login.toLowerCase();
+            const name = team.find(m => m.github?.toLowerCase() === login)?.name?.trim();
+            if (!name) throw new Error(`${login} non è in team-members.json.`);
+
+            const { data: file } = await github.rest.repos.getContent({ owner, repo, path, ref: pr.head.ref });
+            let source = Buffer.from(file.content, 'base64').toString('utf8');
+
+            // Elementi di primo livello di una parentesi: stringhe e commenti sono token interi
+            const SKIP = /^(?:\s|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/;
+            function items(open) {
+              const token = /"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[()\[\]{},]/g;
+              token.lastIndex = open + 1;
+              const found = [];
+              let depth = 0;
+              let from = open + 1;
+              const push = to => {
+                const start = from + source.slice(from, to).match(SKIP)[0].length;
+                const text = source.slice(start, to).trimEnd();
+                if (text) found.push({ start, end: start + text.length, text });
+                from = to + 1;
+              };
+              for (let t = token.exec(source); t; t = token.exec(source)) {
+                if ('([{'.includes(t[0])) depth++;
+                else if (')]}'.includes(t[0])) {
+                  if (depth === 0) { push(t.index); return found; }
+                  depth--;
+                } else if (t[0] === ',' && depth === 0) push(t.index);
+              }
+              throw new Error('Parentesi non bilanciate nel documento.');
+            }
+
+            const clean = text => text.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '$1').trim();
+            const strings = text => [...text.matchAll(/"((?:\\.|[^"\\])*)"/g)].map(m => m[1].replace(/\\(.)/g, '$1').trim());
+            const quote = text => `"${text.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
+            const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+
+            const header = /\bdocumento\.with\(/.exec(source);
+            if (!header) throw new Error('Impossibile individuare `documento.with(`.');
+            const args = items(header.index + header[0].length - 1);
+            const arg = key => args.find(a => new RegExp(`^${key}\\s*:`).test(a.text));
+
+            const registro = arg('registro');
+            if (!registro) throw new Error('Registro delle modifiche assente.');
+            const rows = items(source.indexOf('(', registro.start))
+              .filter(row => row.text.startsWith('('))
+              .map(row => {
+                const cells = items(row.start);
+                const version = strings(cells[0]?.text ?? '')[0]?.match(/^(\d+)\.(\d+)$/);
+                if (cells.length < 5 || !version) throw new Error(`Riga del registro non valida: ${row.text}`);
+                return { cells, major: Number(version[1]), minor: Number(version[2]) };
+              });
+            if (!rows.length) throw new Error('Il registro delle modifiche è vuoto.');
+            // ultima riga = versione più alta, qualunque sia l'ordine
+            const last = rows.sort((a, b) => b.major - a.major || b.minor - a.minor)[0];
+            const [, , author, verifier] = last.cells;
+
+            // "", " ", "-", "—", none, [] contano come vuoto
+            if (!/^(?:none|[\s"\[\]\-–—]*)$/.test(clean(verifier.text))) {
+              core.info(`L'ultima riga ha già il verificatore ${clean(verifier.text)}: nessuna modifica.`);
+              return;
+            }
+            if (strings(author.text).some(a => a.split(',').some(n => same(n.trim(), name)))) {
+              throw new Error('Chi verifica deve essere diverso dall’autore dell’ultima modifica.');
+            }
+
+            const edits = [{ start: verifier.start, end: verifier.end, value: quote(name) }];
+
+            const field = arg('verificatori');
+            const value = field ? clean(field.text.replace(/^verificatori\s*:/, '')) : '';
+            if (!/^(?:none|[\s(),\-–—]*)$/.test(value.replace(/"(?:\\.|[^"\\])*"/g, ''))) {
+              throw new Error('Il campo `verificatori` ha un formato non riconosciuto.');
+            }
+            const names = strings(value).filter(n => !/^[-–—]*$/.test(n));
+            if (!names.some(n => same(n, name))) names.push(name);
+            // la virgola finale con un solo nome serve: senza, Typst lo legge come stringa
+            const list = `verificatori: (${names.map(quote).join(', ')}${names.length === 1 ? ',' : ''})`;
+            edits.push(field
+              ? { start: field.start, end: field.end, value: list }
+              : { start: registro.start, end: registro.start, value: `${list},\n  ` });
+
+            // dal fondo, per non spostare le posizioni ancora da modificare
+            for (const e of edits.sort((a, b) => b.start - a.start)) {
+              source = source.slice(0, e.start) + e.value + source.slice(e.end);
+            }
+
+            // fallisce da solo se nel frattempo il file è cambiato (sha diverso)
+            await github.rest.repos.createOrUpdateFileContents({
+              owner, repo, path, branch: pr.head.ref, sha: file.sha,
+              message: `docs: aggiunto verificatore a ${path}`,
+              content: Buffer.from(source, 'utf8').toString('base64'),
+            });

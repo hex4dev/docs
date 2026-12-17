@@ -15,6 +15,7 @@
 //      luogo: "Online (Zoom)",
 //      oggetto: "Incontro esplorativo"
 //      verbalizzante: "Nome Cognome",
+//      verificatore: "Nome Cognome",
 //      approvazione: "Nome Cognome",
 //      presenti-interni: ("Nome Cognome",),
 //      assenti-interni: ("Nome Cognome",),
@@ -112,6 +113,7 @@
   luogo: "Online",
   oggetto: none,
   verbalizzante: none,
+  verificatore: none,
   approvazione: none,
   presenti-interni: (),
   assenti-interni: (),
@@ -194,6 +196,7 @@
      else { () },
     ..if azienda != none { riga("Azienda", azienda) } else { () },
     ..if verbalizzante != none { riga("Verbalizzante", verbalizzante) } else { () },
+    ..riga("Verificatore", if verificatore != none { verificatore } else [—]),
     ..riga("Approvazione a rilascio", if approvazione != none { approvazione } else [—]),
     ..riga("Presenti interni", elenco(presenti-interni)),
     ..riga("Assenti interni", elenco(assenti-interni)),
