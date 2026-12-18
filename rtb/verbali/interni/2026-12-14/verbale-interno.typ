@@ -30,6 +30,8 @@
   ora-fine: "15:28",
   luogo: "Online (Discord)",
   verbalizzante: "Matteo Angelini",
+  verificatore: "Alessandro Ravenna",
+  approvazione: "Alessandro Zanier",
   presenti: (
     "Matteo Angelini",
     "Andrea Nogara",
