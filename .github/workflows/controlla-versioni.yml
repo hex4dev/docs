@@ -5,13 +5,47 @@ on:
     paths: ['**.typ']
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: sincronizza-versione-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  controlla:
+  sincronizza:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Versione e data coincidono con l'ultima riga del registro
-        run: python3 scripts/sincronizza_versione.py --check
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Allinea versione e data all'ultima riga del registro
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only --diff-filter=d -z "$BASE...HEAD" \
+            -- '*.typ' ':(exclude)templates/*' > modificati.txt
+
+          if [ ! -s modificati.txt ]; then
+            echo "Nessun documento .typ da controllare nella pull request."
+            exit 0
+          fi
+
+          xargs -0 python3 scripts/sincronizza_versione.py < modificati.txt
+          rm modificati.txt
+
+      - name: Commit e push delle correzioni
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if git diff --quiet; then
+            echo "Versione e data già allineate, nulla da committare."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: aggiornate versione e data dei documenti dal registro delle modifiche"
+          git push origin "HEAD:$BRANCH"
