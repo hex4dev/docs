@@ -61,7 +61,7 @@ Alcuni gruppi hanno effettuato un incontro con il Prof. Cardin in vista della mi
 Il gruppo si accorge di alcune pr aperte da lungo tempo su cui si sta lavorando da molto. Si decide come good practice di chiudere le pr velocemente, possibilmente entro il proprio sprint.
 
 == Avanzamento delle automazioni e convenzioni sulla verifica
-I tool automatici per il completamento del campo del verificatore è quasi terminata ed è in fase di test su una repo privata prima di essere aggiunta. Alcuni file vanno rivisti per correggere l'assenza del campo, ma questo è già in atto e non richiede nouve decisioni. \
+I tool automatici per il completamento del campo del verificatore è quasi terminata ed è in fase di test su una repo privata prima di essere aggiunta. Alcuni file vanno rivisti per correggere l'assenza del campo, ma questo è già in atto e non richiede nuove decisioni. \
 Per la verifica dei verbali, per cui la presenza del Verificatore può non essere garantita, è possibile chiedere la verifica a un altro membro, l'importante è che la verifica sia indipendente.
 
 == Rapporti con la proponente
