@@ -1,7 +1,7 @@
 #import "/templates/documento.typ": documento, tabella, colore-sfondo
 
 #show: documento.with(
-  titolo: "Dichiarazione degli impegni",
+  titolo: "Dichiarazione degli Impegni",
   sottotitolo: "Ingegneria del Software · a.a. 2026/2027",
   gruppo: "Hex4dev",
   numero-gruppo: "14",

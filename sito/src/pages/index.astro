@@ -5,7 +5,8 @@ import teamMembers from '../data/team-members.json';
 import { siteUrl } from '../utils/urls.js';
 import '../styles/global.css';
 
-const homepageDocuments = documents.filter((document) => document.category !== 'Diario di bordo');
+const separatePageIds = ['overview-opencode'];
+const homepageDocuments = documents.filter((document) => document.category !== 'Diario di bordo' && !separatePageIds.includes(document.id));
 const categories = [...new Set(homepageDocuments.map((document) => document.category))];
 const featuredDocuments = homepageDocuments.filter((document) => document.placement === 'above-archive');
 const archiveDocuments = homepageDocuments.filter((document) => document.placement !== 'above-archive');
@@ -37,17 +38,17 @@ const dateLabel = (date) => date ? date.replaceAll('-', '/') : '';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Documentazione del gruppo 14 — hex4dev." />
+    <meta name="description" content="Documentazione del gruppo 14 — Hex4dev." />
     <meta name="theme-color" content="#554AB6" />
-    <title>Documentazione | hex4dev</title>
+    <title>Documentazione | Hex4dev</title>
     <style>[hidden] { display: none !important; }</style>
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="https://github.com/hex4dev" target="_blank" rel="noopener noreferrer" aria-label="Organizzazione GitHub hex4dev">
+        <a class="brand" href="https://github.com/hex4dev" target="_blank" rel="noopener noreferrer" aria-label="Organizzazione GitHub Hex4dev">
           <img src={siteUrl('assets/hex4dev_logo.png')} alt="" width="80" height="80" />
-          <span>hex4dev</span>
+          <span>Hex4dev</span>
         </a>
         <a class="repository-link" href="https://github.com/hex4dev/docs" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
@@ -134,8 +135,11 @@ const dateLabel = (date) => date ? date.replaceAll('-', '/') : '';
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>hex4dev · Gruppo 14</span>
-        <a href={siteUrl('diari-di-bordo/')}>Diari di bordo</a>
+        <span>Hex4dev · Gruppo 14</span>
+        <span class="footer-links">
+          <a href={siteUrl('overview-opencode/')}>Overview OpenCode</a>
+          <a href={siteUrl('diari-di-bordo/')}>Diari di Bordo</a>
+        </span>
       </div>
     </footer>
   </body>
