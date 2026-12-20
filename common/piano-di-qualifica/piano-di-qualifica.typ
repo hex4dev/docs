@@ -6,7 +6,7 @@
   gruppo: "Hex4dev",
   numero-gruppo: "14",
   versione: "0.2",
-  data: "2026-12-18",
+  data: "2026-12-20",
   uso: "Esterno",
   redattori: ("Matilde Pedrocchi", "Alessandro Ravenna",),
   verificatori: ("Alessandro Zanier",),
