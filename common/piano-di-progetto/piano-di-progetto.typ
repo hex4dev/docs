@@ -6,12 +6,13 @@
   sottotitolo: "Ingegneria del Software · a.a. 2026/2027",
   gruppo: "Hex4dev",
   numero-gruppo: "14",
-  versione: "0.1",
-  data: "2026-11-23",
+  versione: "0.3",
+  data: "2026-12-21",
   uso: "Esterno",
-  redattori: ("Matilde Pedrocchi",),
+  redattori: ("Matilde Pedrocchi", "Matteo Angelini", "Alessandro Zanier"),
   verificatori: ("Alessandro Zanier", "Alessandro Ravenna"),
   registro: (
+    ("0.3", "2026-12-21", "Alessandro Zanier", "", "Piano per il terzo sprint e correzioni generali al documento"),
     ("0.2", "2026-12-05", "Matteo Angelini"  , "Alessandro Ravenna" , "Aggiunta secondo sprint e modifica codici dei rischi"),
     ("0.1", "2026-11-23", "Matilde Pedrocchi", "Alessandro Zanier", "Prima stesura del documento e aggiunta primo sprint"),
   ),
@@ -280,13 +281,24 @@ I rischi sono raggruppati in tre categorie: tecnologici, legati ai requisiti e o
   [A causa di motivi personali, di studio, di malattia, o altri, uno o più componenti possono essere impossibilitati a partecipare alle riunioni settimanali. Se molti membri non possono partecipare alla riunione non è possibile prendere decisioni per il gruppo.],
   "Media",
   "Media",
-  [I membri evitano, per quanto possibile, di programmare impegni nelle fasce orarie degli incontri e avvisano in anticipo se assenti. Se manca la maggioranza, si valuta di riprogrammare o annullare la riunione. L'incontro di fine/inizio sprint non può essere annullata e può essere riprogrammata solo in casi eccezionali.]
+  [I membri evitano, per quanto possibile, di programmare impegni nelle fasce orarie degli incontri e avvisano in anticipo se assenti. Se manca la maggioranza, si valuta di riprogrammare o annullare la riunione. L'incontro di fine/inizio sprint non può essere annullato e può essere riprogrammato solo in casi eccezionali.]
+)
+
+=== RO07 - Difficoltà di coordinamento tra componenti
+\
+#scheda-rischio(
+  "RO07",
+  "Difficoltà di coordinamento tra componenti",
+  [A causa di problemi o errori nelle comunicazioni sincrone e asincrone, è possibile che si creino situazioni di stallo dovute a un'attesa reciproca.],
+  "Alta",
+  "Media",
+  [I membri del gruppo si impegnano a comunicare in modo chiaro e tempestivo, sia in forma sincrona che asincrona. In caso di stallo, i componenti coinvolti si impegnano ad informare il responsabile ed il resto del gruppo tempestivamente.]
 )
 
 = Stima dei costi di sviluppo
 
 == Preventivo costi
-Qui viene indicata la stima di ore necessarie per il completamento del progetto e il conseguente costo. In fase di candidatura è stata predisposta la seguente divisione iniziale delle ore per ruolo, ma il gruppo si riserva di effettuare delle modidiche in base alle necessità progettuali, mantenendo in ogni caso il vincolo di non superare il costo complessivo di 11.040,00 € dichiarato nel documento _Dichiarazione degli Impegni_ presentato alla candidatura.
+Qui viene indicata la stima delle ore necessarie per il completamento del progetto e il conseguente costo. In fase di candidatura è stata predisposta la seguente divisione iniziale delle ore per ruolo, ma il gruppo si riserva di modificarla in base alle necessità progettuali, mantenendo in ogni caso il vincolo di non superare il costo complessivo di 11.040,00 € dichiarato nel documento _Dichiarazione degli Impegni_ presentato alla candidatura.
 #figure(
   tab((left, center, center, center, center),
     (1fr, 1fr, 1fr, 1fr, 1.2fr),
@@ -307,7 +319,7 @@ Qui viene indicata la stima di ore necessarie per il completamento del progetto 
 ) <tab-costi>
 
 == Ripartizione oraria per membro
-In fase di candidatura, all'interno del documento _Dichiarazione degli Impegni_, per rispettare il più possibile principio di equità sia nel carico di lavoro che nella rotazione dei ruoli, è stata definita la seguente matrice di divisione oraria. Questa matrice rappresenta lo scenario ideale. Il numero di ore effettivo potrà discostarsi dal valore quì dichiarato, purché vengano rispettati i due vincoli cardine:
+In fase di candidatura, all'interno del documento _Dichiarazione degli Impegni_, per rispettare il più possibile il principio di equità sia nel carico di lavoro sia nella rotazione dei ruoli, è stata definita la seguente matrice di divisione oraria. Questa matrice rappresenta lo scenario ideale. Il numero di ore effettivo potrà discostarsi dal valore qui dichiarato, purché vengano rispettati i due vincoli cardine:
 - 90 ore produttive per ogni membro
 - Rotazione di ogni membro su tutti i ruoli.
 #figure(
@@ -466,13 +478,13 @@ Durante questo sprint il gruppo ha speso 25,00 € in più rispetto a quanto pre
 I rischi incontrati dal gruppo durante questo sprint sono:
 - *RT01 – Tecnologie nuove per il gruppo*: lo studio di OpenCode sta richiedendo più tempo di quanto previsto
 - *RO04 – Stime imprecise per inesperienza*: le ore produttive di alcuni ruoli, in particolare analisti e verificatori, sono state rispettivamente sottostimate e sovrastimate.
-I rischio RO05 non è stato al momento incontrato. Con la proponente si è accordato un secondo incontro quando il gruppo avrà ulteriormente approfondito tecnologie e raccolto una quantità soddisfacente di casi d'uso, per poi discuterne insieme.
+Il rischio RO05 non è stato al momento incontrato. Con la proponente è stato concordato un secondo incontro, da tenere quando il gruppo avrà approfondito ulteriormente le tecnologie e raccolto una quantità soddisfacente di casi d'uso, per discuterne insieme.
 
 === Retrospettiva
 Durante questo sprint sono state svolte tutte le attività programmate, con l'eccezione della ricerca di un progetto su cui poi effettuare la fase di verifica. Questa attività verrà riprogrammata per uno sprint successivo e dopo un ulteriore incontro con la proponente, siccome il gruppo ritiene che sia prematuro intraprenderla prima di aver approfondito a sufficienza le tecnologie richieste dal capitolato.
-È stato inoltre redatta la prima versione del Glossario, attività che inizialmente non era stata programmata. 
+È stata inoltre redatta la prima versione del Glossario, attività che inizialmente non era stata programmata.
 
-Il gruppo ha havuto difficoltà nell'accorgersi dell'apertura di pull request, lasciandole quindi non visionate per un certo lasso di tempo.
+Il gruppo ha avuto difficoltà ad accorgersi dell'apertura delle pull request, lasciandole quindi non visionate per un certo periodo.
 
 === Misure correttive
 Il gruppo ha deciso che, per fare in modo che le pull request vengano visionate il prima possibile, chi le apre debba avvisare il resto del gruppo tramite il canale concordato.
@@ -506,15 +518,15 @@ Il gruppo ha deciso che, per fare in modo che le pull request vengano visionate 
 #show figure: set block(breakable: true)
 #figure(
   tab((center, center, center, center, left),
-    (3cm, 3cm, 5cm, 5cm),
-    ("Data inizio", "Data fine", "Ore preventivate", "Costo previsto"),
+    (3cm, 3cm, 5cm),
+    ("Data inizio", "Data fine", "Ore preventivate"),
     (
-      [2026-11-22], [2026-12-08], [39], [850,00 €],
+      [2026-11-22], [2026-12-08], [56],
     ),
   ),
   kind: table,
   supplement: [Tabella],
-  caption: [Sprint 1],
+  caption: [Sprint 2],
 ) <tab-calendario>
 #show figure: set block(breakable: false)
 
@@ -525,17 +537,8 @@ Le attività che il gruppo prevede di svolgere sono:
 - Verifica dei documenti prodotti nello sprint
 
 === Preventivo
-#preventivo-sprint(
-  (
-    ("Responsabile", "Matteo Angelini", 6),
-    ("Amministratore", "Andrea Nogara", 7),
-    ("Analista", "Francesco Bassani", 8),
-    ("Analista", "Alessandro Ravenna", 8),
-    ("Verificatore", "Matilde Pedrocchi", 5),
-    ("Verificatore", "Alessandro Zanier", 5),
-  ),
-  [Preventivo dello Sprint 2],
-)
+
+Il gruppo, nella Dichiarazione degli Impegni, ha previsto *56* ore.
 
 === Rischi attesi
 I rischi che il gruppo si aspetta di incontrare in questo sprint sono:
@@ -583,13 +586,13 @@ Il rischio RT01 si considera superato nel contesto di questo sprint dalla produz
 
 === Retrospettiva
 
-Lo sprint è durato 2 giorni in più del previsto poiché a causa del ponte dell'Immacolata (7-8 dicembre) non è stato possibile incontrarsi nel giorno previsto ed è stato necessario rimandare la chiusura dello sprint.
+Lo sprint è durato 2 giorni in più del previsto: a causa del ponte dell'Immacolata (7-8 dicembre) non è stato possibile incontrarsi nel giorno previsto ed è stato necessario rimandare la chiusura dello sprint.
 
-Il gruppo ha incontrato un rischio non noto in precedenza "Difficoltà di incontro interno". La riunione programmata il lunedì 07/12/2026, di chiusura dello sprint 2 e apertura dello sprint 3, ha avuto necessità di essere riprogrammata al giorno successivo ed in orario differente poiché la maggioranza dei membri del gruppo non sarebbe potuta essere presente a causa di impegni personali per il ponte dell'Immacolata. Ci si è resi conto che questo costituisce un rischio nuovo, non analizzato durante la prima stesura del Piano di Progetto. Nell'inserire il nuovo rischio nella sezione dedicata, ci si è inoltre accorti che la tipologia di codici usati nella prima stesura non permette estensibilità, e viene pertanto modificata opportunamente. Il gruppo concorda inoltre misure corretive adeguate per il nuovo rischio.
+Il gruppo ha incontrato un rischio non noto in precedenza: la difficoltà di incontro interno. La riunione programmata per lunedì 07/12/2026, di chiusura dello Sprint 2 e apertura dello Sprint 3, è stata riprogrammata al giorno successivo e a un orario diverso, poiché la maggioranza dei membri non avrebbe potuto partecipare a causa di impegni personali legati al ponte dell'Immacolata. Il gruppo ha riconosciuto che si tratta di un rischio nuovo, non analizzato nella prima stesura del Piano di Progetto. Nell'inserire il rischio nella sezione dedicata, ha inoltre rilevato che la codifica usata nella prima stesura non era estensibile e l'ha quindi modificata. Il gruppo concorda inoltre misure correttive adeguate.
 
 === Misure correttive
 
-Il gruppo decide, per evitare il ripetersi della necessità di riprogrammare all'ultimo minuto un incontro regolare, che ogni membro dà ampio anticipo (quando possibile) della propria incapacità a partecipare, e comunica tempestivamente date e/o orari alternativi per la valutazione del gruppo.
+Per evitare di dover riprogrammare all'ultimo minuto un incontro regolare, il gruppo decide che ogni membro comunichi con ampio anticipo, quando possibile, la propria impossibilità a partecipare e proponga tempestivamente date o orari alternativi.
 
 === Aggiornamento del preventivo a finire
 #figure(
@@ -604,10 +607,111 @@ Il gruppo decide, per evitare il ripetersi della necessità di riprogrammare all
       text(fill: white, weight: "bold")[Valore],
     ),
 
-    [Preventivo iniziale],          [10.085,00 €],
     [Rimanente prima dello sprint], [10.085,00 €],
     [Consuntivo sprint],            [800,00 €],
-    [Preventivo a finire],          [9.285 €],
+    [Preventivo a finire],          [9.285,00 €],
+  ),
+  kind: table,
+  supplement: [Tabella],
+  caption: [Preventivo e consuntivo dei costi],
+)
+
+== Sprint 3
+
+=== Informazioni generali e attività da svolgere
+
+#show figure: set block(breakable: true)
+#figure(
+  tab((center, center, center, center, left),
+    (3cm, 3cm, 5cm),
+    ("Data inizio", "Data fine", "Ore preventivate"),
+    (
+      [2026-12-08], [2026-12-21], [58],
+    ),
+  ),
+  kind: table,
+  supplement: [Tabella],
+  caption: [Sprint 3],
+) <tab-calendario>
+#show figure: set block(breakable: false)
+
+Nel terzo sprint, come previsto dalla Dichiarazione degli Impegni, il gruppo si concentra sulla progettazione e realizzazione del PoC.
+
+=== Preventivo
+
+Il gruppo, nella Dichiarazione degli Impegni, ha previsto *58* ore.
+
+=== Rischi attesi
+
+- *RT01 - Tecnologie nuove per il gruppo*: la realizzazione del PoC richiede competenze su OpenCode e OpenSpec
+- *RO04 – Stime imprecise per inesperienza*: il gruppo è ancora inesperto e il lavoro potrebbe differire dalle stime.
+
+=== Consuntivo
+#preventivo-sprint(
+  (
+    ("Responsabile", "Alessandro Zanier", 4),
+    ("Amministratore", "Matilde Pedrocchi", 7),
+    ("Progettista", "Francesco Bassani", 5),
+    ("Analista", "Matteo Angelini", 9),
+    ("Programmatore", "Andrea Nogara", 5),
+    ("Verificatore", "Alessandro Ravenna", 7),
+  ),
+  [Consuntivo dello Sprint 3],
+)
+
+#gantt(
+  "2026-12-08",
+  "2026-12-21",
+  (
+    (nome: "Aggiornamento Norme di Progetto e convenzioni", inizio: "2026-12-09", fine: "2026-12-12", chi: "Matilde Pedrocchi"),
+    (nome: "Glossario e pubblicazione sul sito", inizio: "2026-12-09", fine: "2026-12-11", chi: "Andrea Nogara"),
+    (nome: "Aggiornamenti al sito", inizio: "2026-12-14", fine: "2026-12-14", chi: "Matilde Pedrocchi"),
+    (nome: "Analisi dei Requisiti: completamento e verifica", inizio: "2026-12-08", fine: "2026-12-14", chi: "Matteo Angelini"),
+    (nome: "Aggiornamento del Piano di Progetto", inizio: "2026-12-19", fine: "2026-12-21", chi: "Alessandro Zanier"),
+    (nome: "Avvio della progettazione del PoC", inizio: "2026-12-10", fine: "2026-12-21", chi: "Francesco Bassani, Andrea Nogara"),
+    (nome: "Automazione della verifica e workflow documentali", inizio: "2026-12-10", fine: "2026-12-18", chi: "Matilde Pedrocchi"),
+    (nome: "Calendario delle prossime attività", inizio: "2026-12-19", fine: "2026-12-21", chi: "Alessandro Zanier"),
+  ),
+  didascalia: [Diagramma di Gantt dello Sprint 3],
+)
+
+=== Rischi incontrati
+
+- *RO04 – Stime imprecise per inesperienza*: il gruppo è ancora inesperto e il lavoro effettivo differisce ancora dalle stime.
+- *RO03 – Squilibrio delle ore tra componenti o ruoli*: le ore effettive si sono discostate dalle stime, creando squilibri tra membri e ruoli.
+- *RO07 - Difficoltà di coordinamento tra componenti*: a causa di problemi di comunicazione, non è stato possibile produrre codice verificabile del PoC, con conseguente differenza tra le ore preventivate e effettive del ruolo di programmatore.
+
+=== Retrospettiva
+
+Le ore produttive effettive si sono discostate dalle stime, creando squilibri tra membri e ruoli. Per lo Sprint 4 il gruppo ha quindi previsto più programmatori e assegnato attività amministrative a chi aveva svolto più ore; le stime per ruolo andranno riviste sulla base dei consuntivi.
+
+La progettazione del PoC è quasi terminata, ma le difficoltà di coordinamento hanno impedito di produrre codice verificabile entro lo sprint. Il gruppo ha concordato una gestione flessibile dei ruoli, la possibilità per tutti di creare issue e di attingere autonomamente al backlog nei momenti senza attività. Si cercherà inoltre di chiudere le pull request entro lo sprint; i verbali potranno essere verificati da un altro membro, purché la verifica sia indipendente.
+
+Per i prossimi incontri si terrà conto delle disponibilità del gruppo. Il responsabile ha richiesto un incontro nel periodo dello Sprint 5 con la proponente per l'Analisi dei Requisiti, resta da valutare un incontro con il Prof. Cardin, l'uso della cartella comune e le modifiche alla Norma di Progetto.
+
+
+=== Misure correttive
+
+Il gruppo decide di passare a una gestione dinamica dei ruoli, in cui ogni membro può assumere più di un ruolo durante lo sprint, per evitare situazioni di inequità e recuperare il tempo perso. In particolare, i membri che hanno completato le proprie attività possono aiutare chi ne ha ancora da completare, anche se ciò comporta un cambio temporaneo di ruolo.
+
+Il gruppo riflette sulla necessità di riallocare le ore previste dalla Dichiarazione degli Impegni nel ruolo di programmatore e analista e rimanda la decisione allo sprint successivo.
+
+=== Aggiornamento del preventivo a finire
+#figure(
+  table(
+    columns: (2fr, 1fr),
+    align: (left, center),
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { colore-primario } else if calc.odd(y) { luma(248) } else { white },
+    
+    table.header(
+      text(fill: white, weight: "bold")[Voce],
+      text(fill: white, weight: "bold")[Valore],
+    ),
+
+    [Rimanente prima dello sprint], [9.285,00 €],
+    [Consuntivo sprint],            [790,00 €],
+    [Preventivo a finire],          [8.495,00 €],
   ),
   kind: table,
   supplement: [Tabella],
