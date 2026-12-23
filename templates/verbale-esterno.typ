@@ -103,7 +103,7 @@
 
 // --- Template principale ------------------------------------
 #let verbale-esterno(
-  titolo: "Verbale della riunione esterna",
+  titolo: "Verbale della Riunione Esterna",
   gruppo: "Hex4dev",
   numero: none, // identificativo del verbale, es. "VE-2026-10-28"
   azienda: none, // nome dell'azienda o ente esterno
@@ -138,7 +138,7 @@
         align: horizon,
         image(logo, height: 1cm),
         align(right)[
-          #gruppo · Verbale esterno
+          #gruppo · Verbale Esterno
           #if numero != none [ · #numero]
           #if azienda != none [ · #azienda]
         ],

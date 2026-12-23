@@ -104,7 +104,7 @@
 
 // --- Template principale ------------------------------------
 #let verbale-interno(
-  titolo: "Verbale della riunione interna",
+  titolo: "Verbale della Riunione Interna",
   gruppo: "Hex4dev",
   numero: none, // identificativo del verbale, es. "VI-2026-10-26"
   data: datetime.today().display("[day]/[month]/[year]"),
@@ -136,7 +136,7 @@
         align: horizon,
         image(logo, height: 1cm),
         align(right)[
-          #gruppo · Verbale interno
+          #gruppo · Verbale Interno
           #if numero != none [ · #numero]
         ],
       )
