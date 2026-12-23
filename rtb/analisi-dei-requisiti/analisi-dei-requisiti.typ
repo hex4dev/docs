@@ -17,7 +17,7 @@
   gruppo: "Hex4dev",
   numero-gruppo: "14",
   versione: "0.4",
-  data: "2026-11-26",
+  data: "2026-12-23",
   uso: "Esterno",
   redattori: ("Francesco Bassani", "Alessandro Ravenna, Matilde Pedrocchi"),
   verificatori: ("Matilde Pedrocchi", "Alessandro Ravenna"),
