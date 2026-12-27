@@ -6,7 +6,7 @@ import { siteUrl } from '../utils/urls.js';
 import '../styles/global.css';
 
 const separatePageIds = ['overview-opencode'];
-const homepageDocuments = documents.filter((document) => document.category !== 'Diario di bordo' && !separatePageIds.includes(document.id));
+const homepageDocuments = documents.filter((document) => document.type !== 'diario-di-bordo' && !separatePageIds.includes(document.id));
 const categories = [...new Set(homepageDocuments.map((document) => document.category))];
 const featuredDocuments = homepageDocuments.filter((document) => document.placement === 'above-archive');
 const archiveDocuments = homepageDocuments.filter((document) => document.placement !== 'above-archive');

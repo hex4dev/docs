@@ -3,7 +3,7 @@ import documents from '../data/generated-documents.json';
 import { siteUrl } from '../utils/urls.js';
 import '../styles/global.css';
 
-const diaries = documents.filter((document) => document.category === 'Diario di bordo');
+const diaries = documents.filter((document) => document.type === 'diario-di-bordo');
 const dateLabel = (date) => date ? date.replaceAll('-', '/') : '';
 ---
 
