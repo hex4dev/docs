@@ -36,6 +36,7 @@
   ora-fine: "16:00",
   luogo: "Online (Discord)",
   verbalizzante: "Matteo Angelini",
+  verificatore: "Matilde Pedrocchi",
   approvazione: "Alessandro Zanier",
   presenti: (
     "Matteo Angelini",

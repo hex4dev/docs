@@ -36,6 +36,8 @@
   ora-fine: "15:31",
   luogo: "Online (Discord)",
   verbalizzante: "Francesco Bassani",
+  verificatore: "Andrea Nogara",
+  approvazione: "Matilde Pedrocchi",
   presenti: (
     "Matteo Angelini",
     "Francesco Bassani",
