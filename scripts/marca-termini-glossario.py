@@ -6,40 +6,63 @@ Rieseguirlo è sicuro: le G esistenti vengono tolte e ricalcolate.
 """
 import re
 import sys
+from itertools import product
 from pathlib import Path
 
 GLOSSARIO = Path("common/glossario/glossario.typ")
 CARTELLE = {"common", "candidatura", "rtb"}
+CARTELLE_ESCLUSE = {"glossario", "diari-di-bordo"}
 
-# Plurali e altre forme non presenti nel Glossario: aggiungeteli qui
-VARIANTI = [
-    "Casi d'uso", "Requisiti", "Attori", "Discrepanze", "Esiti", "Fonti", "Ruoli",
-    "Verbali", "Versioni", "Revisioni", "Decisioni", "Verifiche", "Precondizioni",
-    "Postcondizioni", "Estensioni", "Agenti", "Comandi", "Periodi", "Responsabili",
-    "Analisti", "Progettisti", "Programmatori", "Verificatori", "Amministratori",
-    "Specifiche dei requisiti", "Test automatici",
+# I plurali sono ricavati dalle desinenze, con le regole seguenti.
+DESINENZE = [
+    ("cia", ["ce", "cie"]), ("gia", ["ge", "gie"]), ("co", ["chi", "ci"]),
+    ("go", ["ghi", "gi"]), ("ca", ["che"]), ("ga", ["ghe"]), ("io", ["i", "ii"]),
+    ("o", ["i"]), ("a", ["e", "i"]), ("e", ["i"]),
 ]
-SIGLE_IGNORATE = {"end-to-end", "«include»", "«extend»"}
+# Servono per i termini composti
+PREPOSIZIONI = {"a", "di", "del", "dei", "dello", "della", "delle", "degli",
+                "da", "in", "per", "tra", "e", "–"}
 
-# Si marca il testo dentro [...] solo per queste funzioni: table, tabella,
-# figure, link, heading, outline e tutte le altre restano intatte
+# Si marca il testo dentro [...] solo per queste funzioni. Tutte le altre non vengono esaminate.
 CONTENITORI = {"emph", "strong", "block", "box", "text", "quote", "list", "enum",
-               "footnote", "par", "align", "pad"}
+               "footnote", "par", "align", "pad",
+               # dai template del gruppo
+               "todo", "decisioni", "azioni"}
 
 MARCA = re.compile(r"#super\[G\](?:;(?=[(\[;]|\.[^\W\d]))?")
 IDENT = re.compile(r"[^\W\d][\w-]*(?:\.[^\W\d][\w-]*)*")
 
 
+def plurale_parola(parola: str) -> list[str]:
+    if len(parola) < 3 or parola.isupper():
+        return [parola]
+    for fine, nuove in DESINENZE:
+        if parola.endswith(fine):
+            return [parola[: -len(fine)] + nuova for nuova in nuove]
+    return [parola]
+
+def plurali(termine: str) -> set[str]:
+    parole = termine.split()
+    limite = next((i for i, p in enumerate(parole)
+                   if i and (p.lower() in PREPOSIZIONI or p.lower().startswith(("d'", "d’")))),
+                  len(parole))
+    flesse = product(*(plurale_parola(p) for p in parole[:limite]))
+    forme = {" ".join([*testa, *parole[limite:]]) for testa in flesse}
+    forme.add(termine + "s")  # termini inglesi: Skills, Pull requests
+    return forme - {termine}
+
+
 def schema() -> re.Pattern:
     testo = GLOSSARIO.read_text(encoding="utf-8")
-    voci = re.findall(r'\bvoce\("([^"]+)"(?:,\s*sigla:\s*"([^"]*)")?', testo)
+    # solo le voci a inizio riga, quelle commentate sono ignorate
+    voci = re.findall(r'^\s*voce\(\s*"([^"]+)"(?:,\s*sigla:\s*"([^"]*)")?', testo, re.M)
     if not voci:
         sys.exit(f"Nessuna voce trovata in {GLOSSARIO}")
-    forme = [(v, False) for v in VARIANTI]
+    forme = []
     for termine, sigla in voci:
-        forme.append((termine, False))
-        if sigla and sigla not in SIGLE_IGNORATE:
-            forme.append((sigla, " " not in sigla))  # PR, UC: maiuscole esatte
+        forme += [(f, False) for f in [termine, *sorted(plurali(termine))]]
+        if sigla:
+            forme.append((sigla, " " not in sigla))  # Per le sigle le maiuscole devono essere esatte: PR, UC 
     alternative = []
     for forma, esatta in sorted(forme, key=lambda f: -len(f[0])):
         r = re.escape(forma).replace("'", "['’]").replace("\\['’]", "['’]").replace("\\ ", r"\s+")
@@ -132,7 +155,7 @@ class Analisi:
             elif c == "`":
                 i = self.salta_raw(i)
             elif c == "[":
-                i = self.markup(i + 1, False, "]")
+                i = self.markup(i + 1, attivo, "]")
             else:
                 if c in "({":
                     pila.append(c)
@@ -151,7 +174,7 @@ class Analisi:
         if s[i] == "[":
             return self.markup(i + 1, attivo, "]")
         if s[i] in "({":
-            return self.gruppo(i, attivo)
+            return self.gruppo(i, False)
         if s[i] == '"':
             return self.salta_stringa(i)
         m = IDENT.match(s, i)
@@ -175,7 +198,7 @@ class Analisi:
         dentro = attivo and nome in CONTENITORI
         while i < len(s):
             if s[i] == "(":
-                i = self.gruppo(i, False)
+                i = self.gruppo(i, dentro)
             elif s[i] == "[":
                 i = self.markup(i + 1, dentro, "]")
             elif s[i] == "." and (m := IDENT.match(s, i + 1)):
@@ -203,7 +226,7 @@ def main():
     termini = schema()
     for nome in sys.argv[1:]:
         file = Path(nome)
-        if file.suffix != ".typ" or file.parts[0] not in CARTELLE or "glossario" in file.parts:
+        if file.suffix != ".typ" or file.parts[0] not in CARTELLE or CARTELLE_ESCLUSE & set(file.parts):
             continue
         vecchio = file.read_bytes().decode("utf-8")
         nuovo = marca(vecchio, termini)
