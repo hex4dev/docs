@@ -1,0 +1,39 @@
+name: Glossario - marcatura dei termini
+
+on:
+  pull_request:
+    paths:
+      - "common/**/*.typ"
+      - "candidatura/**/*.typ"
+      - "rtb/**/*.typ"
+      - "!common/diari-di-bordo/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glossario-${{ github.event.pull_request.number }}
+
+jobs:
+  marca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Aggiunge le G ai documenti modificati
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only -z --diff-filter=AMR "$BASE...HEAD" -- '*.typ' \
+            | xargs -0 python3 scripts/marca-termini-glossario.py
+
+      - name: Commit sul branch della PR
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: Marcati i termini del glossario"
+          git push
