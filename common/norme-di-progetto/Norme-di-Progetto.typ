@@ -4,12 +4,13 @@
   titolo: "Norme di Progetto",
   sottotitolo: "Documentazione interna",
   numero-gruppo: "14",
-  versione: "0.4",
-  data: "2026-12-10",
+  versione: "0.6",
+  data: "2026-12-27",
   uso: "Interno",
   redattori: ("Alessandro Zanier", "Andrea Nogara", "Matilde Pedrocchi"),
   verificatori: ("Andrea Nogara", "Matteo Angelini", "Alessandro Ravenna"),
   registro: (
+   ("0.6", "2026-12-27", "Matilde Pedrocchi", "", "Aggiunta norma sulla possibilità di assumere più ruoli in uno stesso sprint, aggiunta norma sulle responsabilità documentali di specifici ruoli"),
     ("0.5", "2026-12-10", "Matilde Pedrocchi", "Alessandro Ravenna", "Adattato il titolo alla convenzione sui nomi dei documenti, aggiunta sezione Glossario, divisi riferimenti tra normativi e informativi, aggiunto Regolamento del progetto didattico ai riferimenti normativi"),
     ("0.4", "2026-12-09", "Andrea Nogara", "Alessandro Ravenna" ,"Aggiunte le convenzioni sui nomi dei documenti e la procedura di pianificazione degli sprint"),
     ("0.3", "2026-11-23", "Alessandro Zanier", "Andrea Nogara", "Chiarificazioni sul responsabile e sul processo di verifica"),
@@ -206,10 +207,14 @@ aggiunti a questa sezione prima di avviare le attività corrispondenti.
    + si assegnano le attività ai componenti in base al ruolo ricoperto.
    Consuntivo e assegnazioni sono registrati nel verbale e nel _Piano di
    Progetto_.
-2. Ogni componente ricopre un solo ruolo nello sprint. Ogni sprint prevede un
-   solo *Responsabile*, un solo *Amministratore* e almeno un *Verificatore*.
-3. Nessuno ricopre lo stesso ruolo per più di due sprint consecutivi e nessuno
-   verifica un proprio prodotto.
-4. Il *Responsabile* aggiorna a fine sprint le ore svolte da ciascun componente
+2. Ogni componente ricopre almeno un ruolo nello sprint. Se un componente ricopre più di un ruolo, questi non vengono svolti mai in contemporanea, ma in modo sequenziale o alternato. 
+3. Ogni sprint prevede un solo *Responsabile*, un solo *Amministratore* e almeno un *Verificatore*.
+4. Nessuno ricopre lo stesso ruolo per più di due sprint consecutivi.
+5. Nessuno verifica un proprio prodotto.
+6. Il *Responsabile* aggiorna a fine sprint le ore svolte da ciascun componente
    e per ruolo. Le assegnazioni successive considerano le ore già svolte e 
    da svolgere e mantengono una rotazione equa dei ruoli.
+7. Per quanto riguarda le responsabilità documentali:
+   + Il *Responsabile* si occupa di redazione e aggiornamento del _Piano di Progetto_ e dei _Diari di Bordo_. 
+   + L'*Amministratore* si occupa di redazione e aggiornamento delle _Norme di Progetto_. 
+   + Il *Verificatore* si occupa di redazione e aggiornamento del _Piano di Qualifica_.
