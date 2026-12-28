@@ -23,10 +23,16 @@ def campo_testo(testata, chiave):
 def verifica(testo, nome):
     """Restituisce (nuovo testo, None) oppure (None, motivo per cui non modifica)."""
     eol = "\r\n" if "\r\n" in testo else "\n"
-    fine = re.search(r"^\)", testo, re.M)
-    testata = testo[: fine.start()] if fine else testo
+    #L'intestazione parte da #show
+    show = re.search(r"^#show:", testo, re.M)
+    if not show:
+        return None, "manca la riga #show:"
+    inizio = show.start()
+    chiusura = re.compile(r"^\)", re.M).search(testo, inizio)
+    fine = chiusura.start() if chiusura else len(testo)
+    testata = testo[inizio:fine]
 
-    campo = CAMPO.search(testata)
+    campo = CAMPO.search(testo, inizio, fine)
     if campo:
         if not VUOTO.fullmatch(campo.group(2) or ""):
             return None, "c'è già il verificatore"
@@ -37,7 +43,7 @@ def verifica(testo, nome):
     minuscolo = nome.casefold()
     if minuscolo in campo_testo(testata, "verbalizzante").casefold():
         return None, "il verbalizzante non può verificare il proprio verbale"
-    # Norme di Progetto: chi verifica un verbale deve aver partecipato alla riunione
+    # Chi verifica un verbale deve aver partecipato alla riunione
     presenti = campo_testo(testata, "presenti") + campo_testo(testata, "presenti-interni")
     if re.search(r'"[^"]*\w', presenti) and minuscolo not in presenti.casefold():
         return None, f"{nome} non risulta tra i presenti"
@@ -45,7 +51,7 @@ def verifica(testo, nome):
     if campo:
         riga = f'{campo.group(1)}verificatore: "{nome}",'
         return testo[: campo.start()] + riga + testo[campo.end():], None
-    v = re.search(r"^([ \t]*)verbalizzante[ \t]*:", testata, re.M)
+    v = re.compile(r"^([ \t]*)verbalizzante[ \t]*:", re.M).search(testo, inizio, fine)
     if not v:
         return None, "manca il campo verbalizzante"
     riga = f'{v.group(1)}verificatore: "{nome}",{eol}'
@@ -68,7 +74,7 @@ def main():
         template = re.search(r'#import\s+"/?(templates/verbale-[^"]*\.typ)"', testo)
         if not re.search(r"(^|/)verbali/", path) or not template:
             continue
-        # senza il nuovo campo nel template il verbale non compilerebbe
+        #Se non c'è il campo verificatore nel template da errore
         with open(template.group(1), encoding="utf-8") as f:
             if "verificatore: none" not in f.read():
                 sys.exit("ERRORE: aggiorna il branch con main, il template non ha il campo verificatore")
