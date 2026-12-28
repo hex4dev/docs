@@ -35,6 +35,7 @@
   ora-inizio: "15:05",
   ora-fine: "16:10",
   luogo: "Online (Discord)",
+  verificatore: "Alessandro Zanier",
   verbalizzante: "Matteo Angelini",
   presenti: (
     "Matteo Angelini",
