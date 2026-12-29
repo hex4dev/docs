@@ -26,14 +26,15 @@
   sottotitolo: "Capitolato C9 – SpecCheck · Zucchetti S.p.A.",
   gruppo: "Hex4dev",
   numero-gruppo: "14",
-  versione: "0.2",
-  data: "2026-11-29",
+  versione: "0.3",
+  data: "2026-12-29",
   uso: "Interno",
   redattori: ("Francesco Bassani",),
-  verificatori: (),
+  verificatori: ("Matilde Pedrocchi",),
   registro: (
-    ("0.2", "2026-11-29", "Francesco Bassani", "—", "Correzioni dalla verifica della PR #80: uso interno, maiuscole, rimandi colorati"),
-    ("0.1", "2026-11-26", "Francesco Bassani", "—", "Prima stesura: struttura del documento e termini già in uso nei documenti del gruppo"),
+    ("0.3", "2026-12-29", "Matilde Pedrocchi", "","Aggiunta verificatori mancanti nel registro delle modifiche"),
+    ("0.2", "2026-11-29", "Francesco Bassani", "Matilde Pedrocchi", "Correzioni dalla verifica della PR #80: uso interno, maiuscole, rimandi colorati"),
+    ("0.1", "2026-11-26", "Francesco Bassani", "Matilde Pedrocchi", "Prima stesura: struttura del documento e termini già in uso nei documenti del gruppo"),
   ),
 )
 
