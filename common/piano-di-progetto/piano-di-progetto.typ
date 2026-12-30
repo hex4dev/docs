@@ -10,9 +10,9 @@
   data: "2026-12-21",
   uso: "Esterno",
   redattori: ("Matilde Pedrocchi", "Matteo Angelini", "Alessandro Zanier"),
-  verificatori: ("Alessandro Zanier", "Alessandro Ravenna"),
+  verificatori: ("Alessandro Zanier", "Alessandro Ravenna", "Matilde Pedrocchi"),
   registro: (
-    ("0.3", "2026-12-21", "Alessandro Zanier", "", "Piano per il terzo sprint e correzioni generali al documento"),
+    ("0.3", "2026-12-21", "Alessandro Zanier", "Matilde Pedrocchi", "Piano per il terzo sprint e correzioni generali al documento"),
     ("0.2", "2026-12-05", "Matteo Angelini"  , "Alessandro Ravenna" , "Aggiunta secondo sprint e modifica codici dei rischi"),
     ("0.1", "2026-11-23", "Matilde Pedrocchi", "Alessandro Zanier", "Prima stesura del documento e aggiunta primo sprint"),
   ),
